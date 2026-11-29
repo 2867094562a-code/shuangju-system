@@ -949,6 +949,260 @@
     text-align: center;
   }
 
+  /* Check-in Reward Box & Richer Gacha Cards */
+  .checkin-reward-box {
+    display: none;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.42));
+    border: 1px solid var(--border-glow);
+    box-shadow: 0 0 18px var(--shadow-primary);
+    animation: rewardPop 0.4s ease both;
+  }
+  .checkin-reward-box.show { display: block; }
+  .checkin-reward-head {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .checkin-reward-item {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-main);
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.32);
+    border-left: 2.5px solid var(--primary);
+    margin-bottom: 6px;
+  }
+  .checkin-reward-item:last-child { margin-bottom: 0; }
+  .checkin-reward-desc {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .gacha-item-desc {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+  .gacha-btn-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  /* Soul Contract Ritual Overlay (Fingerprint / Pattern) */
+  #ritual-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 75;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: radial-gradient(circle at center, rgba(14, 10, 26, 0.82) 0%, rgba(2, 2, 6, 0.96) 85%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  #ritual-overlay.show { display: flex; }
+
+  .ritual-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: var(--bg-panel);
+    border: 1.5px solid var(--border-glow);
+    border-radius: 20px;
+    padding: 24px 20px 22px;
+    box-shadow: 0 0 42px var(--shadow-primary), 0 14px 40px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    animation: panelFloatIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ritual-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border-glow);
+    color: var(--primary);
+    font-size: 11px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .ritual-title {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--accent);
+    text-shadow: 0 0 14px var(--shadow-primary);
+  }
+  .ritual-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0 0 14px;
+    line-height: 1.5;
+  }
+  .ritual-switch {
+    display: inline-flex;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    margin-bottom: 18px;
+  }
+  .ritual-tab {
+    border: none;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .ritual-tab.active {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #09060e;
+    box-shadow: 0 0 14px var(--shadow-primary);
+  }
+
+  /* Mode A: Fingerprint Pad */
+  .fp-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .fp-pad {
+    position: relative;
+    width: 176px;
+    height: 176px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.55) 75%);
+    border: 1.5px solid var(--border-glow);
+    box-shadow: 0 0 28px var(--shadow-primary), inset 0 0 24px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    touch-action: none;
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.2s ease;
+  }
+  .fp-pad.holding {
+    transform: scale(0.95);
+    box-shadow: 0 0 54px var(--shadow-primary), 0 0 80px var(--shadow-secondary);
+  }
+  .fp-ring-svg {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    transform: rotate(-90deg);
+    pointer-events: none;
+  }
+  .fp-ring-track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 5;
+  }
+  .fp-ring-fill {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 528;
+    stroke-dashoffset: 528;
+    filter: drop-shadow(0 0 8px var(--primary));
+  }
+  .fp-icon-svg {
+    width: 96px;
+    height: 96px;
+    stroke: var(--primary);
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 10px var(--shadow-primary));
+    pointer-events: none;
+    transition: stroke 0.2s ease, transform 0.2s ease;
+  }
+  .fp-pad.holding .fp-icon-svg {
+    stroke: #ffffff;
+    transform: scale(1.06);
+  }
+  .fp-scan-beam {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ffffff, var(--primary), transparent);
+    box-shadow: 0 0 14px var(--primary);
+    top: 18%;
+    opacity: 0.7;
+    pointer-events: none;
+    animation: fpScan 1.8s ease-in-out infinite;
+  }
+  .fp-pad.holding .fp-scan-beam {
+    animation-duration: 0.55s;
+    opacity: 1;
+  }
+  @keyframes fpScan {
+    0%, 100% { top: 18%; }
+    50% { top: 82%; }
+  }
+
+  /* Mode B: Draw Rune Pattern Canvas */
+  .pattern-stage {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .pattern-wrap {
+    position: relative;
+    width: 256px;
+    height: 256px;
+    border-radius: 18px;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.58) 80%);
+    border: 1.5px solid var(--border-glow);
+    box-shadow: 0 0 26px var(--shadow-primary), inset 0 0 24px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+  }
+  #ritual-draw-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  .ritual-status {
+    min-height: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--shadow-primary);
+  }
+  .ritual-cancel {
+    margin-top: 10px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
   /* Act 2: Nuclear Activation Sequence Overlay */
   #activation-overlay {
     position: fixed;
@@ -1684,18 +1938,19 @@
       gap: 6px;
     }
     #hud-link-status {
-      padding: 6px 9px;
-      flex-shrink: 0;
+      display: none;
     }
     #hud-mode-text {
       display: none;
     }
     .hud-right {
+      width: 100%;
+      justify-content: space-between;
       flex-wrap: nowrap;
       overflow-x: auto;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
-      gap: 6px;
+      gap: 5px;
     }
     .hud-right::-webkit-scrollbar {
       display: none;
@@ -1779,6 +2034,19 @@
     }
     .card {
       padding: 16px 14px;
+    }
+    .card-head {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .gacha-btn-group {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .gacha-btn-group .btn-mini {
+      justify-content: center;
     }
     .quest-item {
       flex-direction: column;
@@ -1964,23 +2232,78 @@
             <h3 class="card-title">⚔️ 爽剧主线任务 & 签到</h3>
             <button class="btn-mini primary" id="btn-checkin" type="button" style="padding:6px 12px;font-size:12px;">✨ 每日神级签到</button>
           </div>
+          <div class="checkin-reward-box" id="checkin-reward-box"></div>
           <div class="quest-list" id="dash-quest-list"></div>
         </div>
 
         <!-- Mythic Gacha -->
         <div class="card col-6">
           <div class="card-head">
-            <h3 class="card-title">🌌 万界神级抽奖池</h3>
-            <button class="btn-mini primary" id="btn-gacha" type="button" style="padding:6px 12px;font-size:12px;">🔥 免费三连抽</button>
+            <h3 class="card-title">🌌 主题专属神级抽奖池</h3>
+            <div class="gacha-btn-group">
+              <button class="btn-mini primary" id="btn-gacha" type="button" style="padding:6px 10px;font-size:12px;">🔥 免费三连抽</button>
+              <button class="btn-mini" id="btn-gacha-5" type="button" style="padding:6px 10px;font-size:12px;">💎 狂暴五连抽</button>
+            </div>
           </div>
           <div class="gacha-box">
-            <div style="font-size:13px;color:var(--text-muted);">必出 SSR / UR / 神级唯一道具，附带全屏金光震感！</div>
+            <div id="gacha-pool-hint" style="font-size:13px;color:var(--text-muted);">当前奖池已锁定本主题专属神装，必出 SSR / UR / 神级唯一！</div>
             <div class="gacha-results" id="gacha-results"></div>
           </div>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- RITUAL MODAL: Fingerprint / Draw Pattern Soul Contract -->
+  <div id="ritual-overlay" role="dialog" aria-modal="true" aria-label="灵魂契约签订仪式">
+    <div class="ritual-card">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="ritual-badge" id="ritual-badge">⚡ 灵魂契约仪式 · 随机分配</div>
+      <h2 class="ritual-title" id="ritual-title">请铭刻宿主灵魂印记</h2>
+      <p class="ritual-sub" id="ritual-sub">完成契约认证后，系统本源将与你的灵魂永久融合，无法剥离！</p>
+
+      <div class="ritual-switch">
+        <button class="ritual-tab active" id="tab-ritual-fp" type="button">👆 指纹签订契约</button>
+        <button class="ritual-tab" id="tab-ritual-pat" type="button">✍️ 绘阵签订契约</button>
+      </div>
+
+      <!-- Mode A: Fingerprint -->
+      <div class="fp-stage" id="fp-stage">
+        <div class="fp-pad" id="fingerprint-pad" role="button" tabindex="0" aria-label="长按指纹签订灵魂契约">
+          <svg class="fp-ring-svg" viewBox="0 0 180 180">
+            <circle class="fp-ring-track" cx="90" cy="90" r="84"></circle>
+            <circle class="fp-ring-fill" id="fp-ring-fill" cx="90" cy="90" r="84"></circle>
+          </svg>
+          <svg class="fp-icon-svg" viewBox="0 0 100 100">
+            <path d="M50 14 C30 14 18 28 18 48 C18 65 24 78 34 86" />
+            <path d="M50 14 C70 14 82 28 82 48 C82 60 79 71 73 80" />
+            <path d="M50 23 C36 23 26 34 26 49 C26 62 32 74 42 84" />
+            <path d="M50 23 C64 23 74 34 74 49 C74 60 70 70 63 79" />
+            <path d="M50 32 C41 32 34 39 34 49 C34 61 40 72 50 82" />
+            <path d="M50 32 C59 32 66 39 66 49 C66 58 63 66 57 74" />
+            <path d="M50 41 C45 41 42 45 42 50 C42 59 47 68 55 75" />
+            <path d="M50 41 C55 41 58 45 58 50 C58 56 56 61 52 66" />
+            <path d="M50 49 L50 61" />
+          </svg>
+          <div class="fp-scan-beam"></div>
+        </div>
+        <div class="ritual-status" id="fp-status">请用手指长按上方指纹核心（约 1.2 秒）</div>
+      </div>
+
+      <!-- Mode B: Draw Pattern -->
+      <div class="pattern-stage" id="pattern-stage">
+        <div class="pattern-wrap">
+          <canvas id="ritual-draw-canvas" width="256" height="256"></canvas>
+        </div>
+        <div class="ritual-status" id="pat-status">一笔连结至少 4 个星轨节点，铭刻灵魂阵法</div>
+      </div>
+
+      <button class="ritual-cancel" id="btn-ritual-cancel" type="button">暂缓签订，返回查看系统详情</button>
+    </div>
+  </div>
 
   <!-- ACT 2: Nuclear Activation Sequence -->
   <div id="activation-overlay" aria-live="assertive">
@@ -2848,16 +3171,400 @@
   ];
 
   const GACHA_POOL = [
-    { rarity: "神级·唯一", name: "主角绝对不败光环", mythic: true },
-    { rarity: "神级·唯一", name: "全球顶级财团 51% 控股权", mythic: true },
-    { rarity: "UR·至尊", name: "时间暂停怀表（冷却3秒）", mythic: true },
-    { rarity: "UR·至尊", name: "太古神兽·九霄金龙契约", mythic: true },
-    { rarity: "SSR·传说", name: "宗师级全能神医圣手", mythic: false },
-    { rarity: "SSR·传说", name: "反派降智领域（半径50米）", mythic: false },
-    { rarity: "SSR·传说", name: "百倍返利暴击体验卡", mythic: false },
-    { rarity: "SSR·传说", name: "未来24小时股市预知眼", mythic: false },
-    { rarity: "SSR·传说", name: "满级黑客量子终端", mythic: false }
+    { rarity: "神级·唯一", name: "主角绝对不败光环", desc: "反派放狠话时自动触发气场碾压，打脸暴击率 100%", mythic: true },
+    { rarity: "神级·唯一", name: "因果律逆转令", desc: "任何绝境瞬间翻盘，强行改写命运剧本", mythic: true },
+    { rarity: "UR·至尊", name: "时间暂停怀表（冷却3秒）", desc: "关键时刻静止全场 10 秒，从容布局横推一切", mythic: true },
+    { rarity: "UR·至尊", name: "万界随身储物戒（无限容积）", desc: "自带时间静止保鲜与意念秒取功能", mythic: true },
+    { rarity: "SSR·传说", name: "反派降智领域（半径50米）", desc: "踏入范围内的装逼反派智商自动减半并主动送人头", mythic: false },
+    { rarity: "SSR·传说", name: "满级宗师格斗本能", desc: "一招制敌，自带慢动作电影级帅气特效", mythic: false },
+    { rarity: "SSR·传说", name: "气运百倍暴击卡", desc: "下次签到、抽奖或偶遇机缘直接触发百倍暴击", mythic: false },
+    { rarity: "SSR·传说", name: "绝对忠诚护卫契约×3", desc: "召唤三位顶级强者誓死效忠，永不背叛", mythic: false }
   ];
+
+  const THEME_REWARDS = {
+    gold: {
+      checkin: [
+        { name: "【十倍神豪消费返利券】", desc: "今日任意消费自动触发十倍现金秒到账，花得越多赚得越疯！" },
+        { name: "【限量版布加迪黑金超跑】", desc: "车钥匙与全套手续已自动放入你的口袋，楼下随时可提车。" },
+        { name: "【顶级财团董事席位体验】", desc: "全城银行行长与豪门家主争相预约拜访，声望 +99999。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "瑞士银行无限额黑金至尊卡", desc: "全球刷卡无上限，每一笔消费再返十倍本金", mythic: true },
+        { rarity: "UR·至尊", name: "市中心百层摩天大楼产权证", desc: "整栋顶级写字楼租金每日自动汇入账户", mythic: true },
+        { rarity: "UR·至尊", name: "私人湾流G700空中行宫", desc: "配齐顶级机组，全球航线一键优先起飞", mythic: true },
+        { rarity: "SSR·传说", name: "顶级拍卖行隐藏压轴令", desc: "所有绝世珍宝一律一折强制拍下", mythic: false },
+        { rarity: "SSR·传说", name: "神豪气场·全场买单光环", desc: "每装一次逼额外暴击奖励一个亿", mythic: false }
+      ]
+    },
+    extreme: {
+      checkin: [
+        { name: "【基因锁破限推进剂×3】", desc: "瞬间打破人体极限，爆发力与反应速度翻倍飙升！" },
+        { name: "【神经超频·毫秒预判芯片】", desc: "万物在你眼中化作 0.01 倍慢动作，完美闪避一切攻击。" },
+        { name: "【极限意志·永不力竭核心】", desc: "越是绝境战力越疯狂暴涨，触发 1000% 破限狂潮！" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "第十二重终极基因锁密钥", desc: "解锁超人类神躯，一拳击穿音障引发冲击波", mythic: true },
+        { rarity: "UR·至尊", name: "雷霆超频战衣·极光型", desc: "全身缠绕高压电弧，速度突破十倍音速", mythic: true },
+        { rarity: "UR·至尊", name: "极限痛觉转化引擎", desc: "承受的每一次压力自动转化为永久战力加成", mythic: true },
+        { rarity: "SSR·传说", name: "绝对专注·心流领域", desc: "一分钟学会普通人苦练十年的巅峰绝技", mythic: false },
+        { rarity: "SSR·传说", name: "破限暴击印记", desc: "下一次突破直接连跳三个大境界", mythic: false }
+      ]
+    },
+    xianxia: {
+      checkin: [
+        { name: "【万年悟道古茶×10片】", desc: "轻抿一口顿悟太古剑道法则，修为壁垒应声而碎！" },
+        { name: "【九霄雷劫淬体金丹】", desc: "以天雷锻造无垢道体，肉身硬抗极道帝兵毫发无损。" },
+        { name: "【一万年纯净大道修为】", desc: "直接灌顶融合，周身金光万丈引发天地异象！" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "荒古混沌青莲帝兵", desc: "镇压万界气运，一念花开可覆灭星河", mythic: true },
+        { rarity: "UR·至尊", name: "太古诛仙四剑阵图", desc: "剑阵一出非四圣不可破，斩尽一切强敌", mythic: true },
+        { rarity: "UR·至尊", name: "不死神凰涅槃真血", desc: "滴血重生，修炼速度暴涨十万倍", mythic: true },
+        { rarity: "SSR·传说", name: "缩地成寸·虚空遁符×99", desc: "一步跨越十万里山河，来去无影", mythic: false },
+        { rarity: "SSR·传说", name: "紫霄聚灵洞天福地", desc: "随身携带灵气浓郁万倍的仙家秘境", mythic: false }
+      ]
+    },
+    cyber: {
+      checkin: [
+        { name: "【量子超脑算力扩容包】", desc: "瞬间推演十亿次科研方案，顶级论文随手一挥即成！" },
+        { name: "【常温超导微型反应堆图纸】", desc: "巴掌大小即可为整座未来都市供能百年。" },
+        { name: "【全网最高级Root权限密钥】", desc: "赛博空间绝对主宰，任何防火墙在你面前形同虚设。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "二向箔级曲率星际引擎", desc: "直接带领文明跃迁至二级星际霸主时代", mythic: true },
+        { rarity: "UR·至尊", name: "液态纳米弑神战甲", desc: "意念秒速着装，自带能量偏转盾与粒子炮", mythic: true },
+        { rarity: "UR·至尊", name: "强人工智能·天网核心", desc: "全自动接管研发、金融与安防体系", mythic: true },
+        { rarity: "SSR·传说", name: "全息黑科技实验室胶囊", desc: "一键展开超越当前时代 500 年的科研圣地", mythic: false },
+        { rarity: "SSR·传说", name: "脑机直连技能灌输仪", desc: "三秒掌握全部编程语言与尖端工程学科", mythic: false }
+      ]
+    },
+    crimson: {
+      checkin: [
+        { name: "【百世轮回底牌解锁券】", desc: "唤醒前世巅峰杀招，反派刚露杀意就被你提前反杀！" },
+        { name: "【血月禁忌黑炎结晶】", desc: "焚烧一切变异体与阴谋诡计，黑化战力直接拉满。" },
+        { name: "【死亡回档·绝对先知印记】", desc: "提前洞悉未来 24 小时所有致命危机与背叛者。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "禁忌血月主宰权柄", desc: "血月之下你的全属性无上限翻倍暴涨", mythic: true },
+        { rarity: "UR·至尊", name: "无限轮回记忆怀表", desc: "保留百世所有神技与财富密码", mythic: true },
+        { rarity: "UR·至尊", name: "灭世黑炎龙翼", desc: "展开双翼焚尽废土苍穹，威压震慑全城", mythic: true },
+        { rarity: "SSR·传说", name: "背叛者雷达探测仪", desc: "红名标记所有心怀鬼胎的伪君子", mythic: false },
+        { rarity: "SSR·传说", name: "异次元血色军火库", desc: "随时召唤重火力清场", mythic: false }
+      ]
+    },
+    healer: {
+      checkin: [
+        { name: "【上古神农续命灵露×5】", desc: "一滴起死回生，豪门老太爷愿拿半壁江山来换！" },
+        { name: "【黄金透视神瞳升级卡】", desc: "透视精度提升至纳米级，原石帝王绿与古玩真品一览无余。" },
+        { name: "【太乙九转金针灵气】", desc: "银针所至百病全消，顺手还能点穴制敌。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "太古医仙完整传承玉简", desc: "生死人肉白骨，全球权贵排队求你出手", mythic: true },
+        { rarity: "UR·至尊", name: "帝王绿满色极品原石坐标", desc: "一刀切出十亿天价翡翠，震惊全城赌石界", mythic: true },
+        { rarity: "UR·至尊", name: "九品驻颜返老还童丹", desc: "青春永驻，顶级名媛豪门争破头皮", mythic: true },
+        { rarity: "SSR·传说", name: "百毒不侵灵药圣体", desc: "万毒入体自动转化为纯净灵气", mythic: false },
+        { rarity: "SSR·传说", name: "全城豪门人情令牌×10", desc: "打个电话就能调动整座城市的顶级资源", mythic: false }
+      ]
+    },
+    tycoon: {
+      checkin: [
+        { name: "【北境十万铁骑待命函】", desc: "一声令下黑甲遮天，谁敢动你一根汗毛瞬间灰飞烟灭！" },
+        { name: "【至尊黑金龙王令（升级）】", desc: "亮出令牌的瞬间，全城千亿大佬齐刷刷跪迎龙王归位！" },
+        { name: "【战神歪嘴无敌气场】", desc: "反派刚说完“你算什么东西”，下一秒全族直接破产。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "全球暗网龙王殿最高兵符", desc: "执掌十二战神与万亿隐形财团", mythic: true },
+        { rarity: "UR·至尊", name: "百架武装直升机护航召唤卡", desc: "婚礼/宴会现场空降十亿聘礼震撼全场", mythic: true },
+        { rarity: "UR·至尊", name: "战神护体罡气（满级）", desc: "子弹近身三寸自动悬停坠落", mythic: true },
+        { rarity: "SSR·传说", name: "天价黑卡·随手甩脸版", desc: "专门用于打脸势利眼亲戚与嚣张富二代", mythic: false },
+        { rarity: "SSR·传说", name: "全城封路红毯特权", desc: "三年之期已到，出场必须拉满排面", mythic: false }
+      ]
+    },
+    romance: {
+      checkin: [
+        { name: "【高阶读心弹幕永久扩容】", desc: "精准捕获高冷男神/女神内心疯狂心动的真实弹幕！" },
+        { name: "【绝世氛围感柔光滤镜】", desc: "自带神颜光环与清冷体香，路过之处全城回头率 100%。" },
+        { name: "【满级情商神回复剧本】", desc: "每一句话都精准戳中对方心巴，好感度狂飙 +99！" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "全城白月光·唯一偏爱光环", desc: "高冷霸总与顶级女神见你第一眼直接沦陷", mythic: true },
+        { rarity: "UR·至尊", name: "好感度暴击十倍玫瑰", desc: "送出瞬间好感度直接拉满至【至死不渝】", mythic: true },
+        { rarity: "UR·至尊", name: "大师级钢琴+小提琴全能卡", desc: "宴会一曲惊艳全场，瞬间封神", mythic: true },
+        { rarity: "SSR·传说", name: "绿茶鉴渣透视镜", desc: "一秒拆穿所有心机套路，反向拿捏全场", mythic: false },
+        { rarity: "SSR·传说", name: "心动邂逅命运红线", desc: "总在最浪漫的瞬间制造满分名场面", mythic: false }
+      ]
+    },
+    finance: {
+      checkin: [
+        { name: "【明日涨停妖股精准名单】", desc: "精确到分秒的十连板起爆点，全仓杀入稳赚百倍！" },
+        { name: "【十亿无息杠杆资金池】", desc: "全球离岸合规通道秒到账，做空华尔街弹药充足。" },
+        { name: "【资本大鳄直觉 BUFF】", desc: "一眼识破商业骗局，精准抄底下一个万亿独角兽！" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "未来30天全球K线全知终端", desc: "股市、黄金、期货走势全透明，降维收割全球资本", mythic: true },
+        { rarity: "UR·至尊", name: "华尔街幽灵高频量化引擎", desc: "一毫秒完成亿级套利，令做空机构闻风丧胆", mythic: true },
+        { rarity: "UR·至尊", name: "百亿离岸家族信托金库", desc: "资产永不缩水，世代坐享资本红利", mythic: true },
+        { rarity: "SSR·传说", name: "商业并购一票否决权", desc: "轻松反杀恶意收购，反手吞并对手帝国", mythic: false },
+        { rarity: "SSR·传说", name: "绝密独角兽原始股凭证", desc: "上市即暴涨千倍，财富自由一步到位", mythic: false }
+      ]
+    },
+    glutton: {
+      checkin: [
+        { name: "【太初吞噬进化点 +500,000】", desc: "血脉纯度疯狂飙升，解锁全新星海巨兽形态！" },
+        { name: "【万物精华提纯熔炉】", desc: "吞噬任何废铁、矿石或敌人能量都能转化为神级属性。" },
+        { name: "【绝对适应性进化基因】", desc: "打不死你的招式，三秒后让你彻底免疫并反向吸收！" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "吞天噬地·太古星海巨兽血脉", desc: "一口吞星辰，肉身横渡宇宙虚空", mythic: true },
+        { rarity: "UR·至尊", name: "无限法则吞噬黑洞", desc: "连对手的异能与神通也能直接吞为己用", mythic: true },
+        { rarity: "UR·至尊", name: "九重不灭进化龙鳞", desc: "防御力随战斗时间无限叠加", mythic: true },
+        { rarity: "SSR·传说", name: "极速掠食进化引擎", desc: "进化点获取效率永久翻十倍", mythic: false },
+        { rarity: "SSR·传说", name: "虚空裂隙瞬移器官", desc: "随时撕裂空间突袭或撤离", mythic: false }
+      ]
+    },
+    /* === 6 CORE APOCALYPSE REWARDS === */
+    frost: {
+      checkin: [
+        { name: "【顶配沸腾和牛火锅无限补给箱】", desc: "窗外 -90℃ 暴雪呼啸，你在 26℃ 恒温安全屋里涮着热气腾腾的肥牛！" },
+        { name: "【微型核聚变地暖燃料棒×10】", desc: "足够安全屋满功率供暖 500 年，邻居冻哭也买不到一点暖气。" },
+        { name: "【SSS级钛合金防爆门加固包】", desc: "道德绑架的极品亲戚与暴徒砸破头也别想进来半步！" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "永动核聚变恒温生态堡垒", desc: "外界 -200℃ 冰河纪元，室内四季如春自带泳池", mythic: true },
+        { rarity: "UR·至尊", name: "零下两百度无视极寒战衣", desc: "轻薄如风衣，徒步暴风雪如逛春日公园", mythic: true },
+        { rarity: "UR·至尊", name: "全自动温泉汤池扩展模块", desc: "冰天雪地里泡着红酒温泉看反派瑟瑟发抖", mythic: true },
+        { rarity: "SSR·传说", name: "极寒防滑重装雪地战车", desc: "百米雪坡平推碾压，全城物资任你扫荡", mythic: false },
+        { rarity: "SSR·传说", name: "热成像暴徒预警雷达", desc: "方圆五公里任何靠近的威胁瞬间锁定", mythic: false }
+      ]
+    },
+    heatwave: {
+      checkin: [
+        { name: "【零度冰镇西瓜+肥宅快乐水×999】", desc: "外面 +85℃ 地表煎鸡蛋，你在 18℃ 冰雾客厅里炫冰西瓜！" },
+        { name: "【超导永动中央空调升级核心】", desc: "无惧全城停电断网，制冷功率拉满到结霜。" },
+        { name: "【反太阳辐射纳米隔热涂层】", desc: "把致命热浪 100% 转化为安全屋的免费电能！" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "极地冰泉无限涌出泉眼", desc: "在干涸酷暑的废土上掌控取之不尽的冰凉圣水", mythic: true },
+        { rarity: "UR·至尊", name: "绝对恒温18℃反辐射穹顶", desc: "连太阳风暴都能轻松挡在穹顶之外", mythic: true },
+        { rarity: "UR·至尊", name: "烈焰吸收转能熔炉", desc: "室外温度越高，你的武装防御越无敌", mythic: true },
+        { rarity: "SSR·传说", name: "液氮急冻防卫喷射炮", desc: "一炮把嚣张劫匪连人带车冻成冰雕", mythic: false },
+        { rarity: "SSR·传说", name: "全自动冰雪甜品制造机", desc: "末世里实现冰淇淋与刨冰绝对自由", mythic: false }
+      ]
+    },
+    eternalnight: {
+      checkin: [
+        { name: "【太初不灭薪火油×20桶】", desc: "火焰暴涨十丈，方圆十里暗影诡异尖叫逃窜！" },
+        { name: "【破妄夜视神瞳强化液】", desc: "绝对漆黑的永夜在你眼中清晰如白昼，暗处杀机无所遁形。" },
+        { name: "【暖光理智恢复篝火】", desc: "坐着烤烤火就能净化污染、恢复满格 SAN 值。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "永不熄灭的微型人造太阳", desc: "悬于领地上空，在无尽永夜中开辟唯一光明圣土", mythic: true },
+        { rarity: "UR·至尊", name: "斩夜圣光太刀", desc: "一刀挥出十丈金光，专斩永夜高阶暗影巨兽", mythic: true },
+        { rarity: "UR·至尊", name: "暗影隐匿斗篷", desc: "自由穿梭永夜禁区，连灭世诡异都察觉不到你", mythic: true },
+        { rarity: "SSR·传说", name: "强光驱魔探照炮台×8", desc: "全自动锁定并蒸发靠近安全区的黑雾怪物", mythic: false },
+        { rarity: "SSR·传说", name: "永夜星火通行令", desc: "幸存者基地见令如见救世主", mythic: false }
+      ]
+    },
+    eternalday: {
+      checkin: [
+        { name: "【量子遮光星空天幕电池】", desc: "一键给头顶拉上温柔黑夜与璀璨银河，独享深度好眠！" },
+        { name: "【三日耀斑光子蓄能核心】", desc: "把炙烤大地的致命强光全部抽干变成你的无限弹药。" },
+        { name: "【防晒隔热清凉冰丝战袍】", desc: "暴晒下体感依然清凉如秋风拂面。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "遮天量子暗幕发生器", desc: "掌控昼夜切换的终极神器，想天黑就天黑", mythic: true },
+        { rarity: "UR·至尊", name: "烈日聚焦死光歼星炮", desc: "借三轮烈日之威，一束强光瞬间融化钢铁堡垒", mythic: true },
+        { rarity: "UR·至尊", name: "零辐射深眠修复生态舱", desc: "睡十分钟堪比十小时巅峰休养，精神值永久满格", mythic: true },
+        { rarity: "SSR·传说", name: "光子偏转镜面护盾", desc: "把敌方热能攻击 200% 原路反射回去", mythic: false },
+        { rarity: "SSR·传说", name: "永恒清凉微风发生器", desc: "在炙烤废土中拥有最奢侈的阴凉绿荫", mythic: false }
+      ]
+    },
+    famine: {
+      checkin: [
+        { name: "【百倍物资复制暴击卡×3】", desc: "放进一箱泡面直接变一百箱，放进一头牛变出一座牧场！" },
+        { name: "【五星级满汉全席大礼包】", desc: "佛跳墙、烤全羊、帝王蟹热气腾腾，馋哭全城抢面包的人。" },
+        { name: "【静止保鲜空间扩容 +10万立方】", desc: "买空十座大型仓储超市也装不满你的零头！" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "万物无限复制神级祭坛", desc: "任何粮食、肉类与净水放上去即可每日百倍增殖", mythic: true },
+        { rarity: "UR·至尊", name: "全自动米其林中央厨房", desc: "意念点菜三秒上桌，末世餐桌比和平年代还奢华", mythic: true },
+        { rarity: "UR·至尊", name: "以物易物·十倍溢价契约", desc: "一袋大米轻松换走豪门祖传宝物与顶级人才", mythic: true },
+        { rarity: "SSR·传说", name: "千年不腐静止储物戒", desc: "刚出锅的奶茶放十年拿出来冰块都没化", mythic: false },
+        { rarity: "SSR·传说", name: "全城隐藏粮仓定位图", desc: "精准截胡所有无人看守的秘密物资库", mythic: false }
+      ]
+    },
+    zombie: {
+      checkin: [
+        { name: "【电磁加特林无限弹链箱】", desc: "火力全开无需换弹，三秒清光整条街的尸潮！" },
+        { name: "【尸王晶核吸收加速器】", desc: "击杀丧尸掉落积分翻倍，异能等级火箭式蹿升。" },
+        { name: "【全自动哨戒机枪塔×4】", desc: "门口一摆，你喝着咖啡看炮台自动爆头刷积分！" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "末世移动军火堡垒房车", desc: "搭载激光防空炮、导弹巢与撞角，尸潮中如履平地", mythic: true },
+        { rarity: "UR·至尊", name: "T病毒绝对免疫兼反向进化液", desc: "丧尸见你直接丧失攻击欲，咬一口反而给你加属性", mythic: true },
+        { rarity: "UR·至尊", name: "高频震荡斩尸光刃", desc: "削铁如泥，一刀秒杀十米高变异暴君", mythic: true },
+        { rarity: "SSR·传说", name: "声波诱尸清场手雷×50", desc: "聚怪一锅端，积分暴涨十万不是梦", mythic: false },
+        { rarity: "SSR·传说", name: "无人机蜂群爆头编队", desc: "百架微型无人机自动巡逻清空方圆三公里丧尸", mythic: false }
+      ]
+    },
+    /* === 12 EXPANDED APOCALYPSE REWARDS === */
+    iceberg: {
+      checkin: [
+        { name: "【破冰陆地航母装甲升级块】", desc: "吞噬废墟钢铁自动扩建车厢，迈向千米级极地移动巨城！" },
+        { name: "【核动力涡轮超频燃料】", desc: "百米雪墙一撞即碎，全地形极速狂飙。" },
+        { name: "【车载生态温室丰收礼盒】", desc: "冰川行进途中也能天天吃现摘草莓和鲜嫩蔬菜。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "千米级极地移动泰坦巨舰", desc: "自带机场、生态园与主炮的终极雪国方舟", mythic: true },
+        { rarity: "UR·至尊", name: "等离子熔冰钻头引擎", desc: "连万丈冰山也能一秒融出坦途", mythic: true },
+        { rarity: "SSR·传说", name: "雪地无人物资搜刮车队", desc: "自动出舱扫荡冰封都市的顶级奢侈品与物资", mythic: false },
+        { rarity: "SSR·传说", name: "全舰反重力磁悬浮履带", desc: "冰面裂谷如履平地，永不陷车", mythic: false }
+      ]
+    },
+    cryo: {
+      checkin: [
+        { name: "【极寒本源冰晶×99】", desc: "吸收后绝对零度领域暴涨一倍，呼吸之间冰封万里！" },
+        { name: "【寒霜巨龙鳞片护甲】", desc: "越冷越坚不可摧，所有热武器靠近直接冻炸。" },
+        { name: "【冰皇神威震慑光环】", desc: "极寒末世你是唯一主宰，冰雪皆为你俯首称臣。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "绝对零度·时空冻结权杖", desc: "一念之下连空气、火焰与时间一同冰封", mythic: true },
+        { rarity: "UR·至尊", name: "太古冰霜巨龙坐骑", desc: "翼展百米吐息成冰川，横扫一切末世势力", mythic: true },
+        { rarity: "SSR·传说", name: "永恒冰晶王座", desc: "端坐王座之上精神力与魔力每秒暴涨", mythic: false },
+        { rarity: "SSR·传说", name: "万千冰棱瞬发阵图", desc: "抬手降下遮天冰雨瞬间清场", mythic: false }
+      ]
+    },
+    magma: {
+      checkin: [
+        { name: "【量子盾构机极速掘进卡】", desc: "一小时向下再扩建十层豪华恒温地下宫殿！" },
+        { name: "【地心熔岩发电转换器】", desc: "地表岩浆越滚烫，你的地下城电力越取之不尽。" },
+        { name: "【黑曜石防核密封闸门升级】", desc: "地表火海滔天，你在地下三百米吹空调听交响乐。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "地心诺亚方舟总控核心", desc: "掌控横跨百公里的地下恒温超级帝国", mythic: true },
+        { rarity: "UR·至尊", name: "熔岩炼金锻造炉", desc: "抽取岩浆直接铸造神器级重装战甲", mythic: true },
+        { rarity: "SSR·传说", name: "地下暗河净水循环系统", desc: "全城独享清澈甘甜的矿泉活水", mythic: false },
+        { rarity: "SSR·传说", name: "地震波隔绝稳定锚", desc: "十级地震来袭地下宫殿连茶杯都不晃一下", mythic: false }
+      ]
+    },
+    oasis: {
+      checkin: [
+        { name: "【世界树生命露珠×10】", desc: "滴落焦土瞬间长出百亩葱郁果林，温度直降 50℃！" },
+        { name: "【圣泉净水日产翻倍卡】", desc: "一桶冰凉圣泉水引得周边所有基地主跪求结盟。" },
+        { name: "【人工局部甘霖召唤卷】", desc: "别处赤地千里，唯有你家领地细雨绵绵。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "创世世界树母种", desc: "树冠遮蔽整座城市，庇护十万里清凉绿洲", mythic: true },
+        { rarity: "UR·至尊", name: "永恒不竭翡翠圣泉", desc: "饮用即可洗髓伐毛、觉醒自然异能", mythic: true },
+        { rarity: "SSR·传说", name: "自然守护藤蔓长城", desc: "自动缠绕并绞杀一切试图抢水的暴徒", mythic: false },
+        { rarity: "SSR·传说", name: "气象局级人工暴雨仪", desc: "随时随地操控风霜雨露", mythic: false }
+      ]
+    },
+    shadow: {
+      checkin: [
+        { name: "【因果律收容手铐×5】", desc: "管你是红衣厉鬼还是灭世邪神，拷上就得老老实实签打工合同！" },
+        { name: "【诡异副本漏洞解析眼】", desc: "一眼看穿必死规则里的隐藏 BUG，反向薅秃诡异羊毛。" },
+        { name: "【绝对冷静·100%理智护符】", desc: "直视不可名状之物毫无波动，甚至还想给它排个班表。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "至高诡异典狱长徽章", desc: "所有S级以上诡异见徽章直接血脉压制下跪", mythic: true },
+        { rarity: "UR·至尊", name: "灭世级鬼王打工契约", desc: "白嫖一尊鬼王24小时贴身当保镖兼厨师", mythic: true },
+        { rarity: "SSR·传说", name: "规则改写涂改液", desc: "亲手划掉恐怖副本里对你不利的规则条款", mythic: false },
+        { rarity: "SSR·传说", name: "幽冥镇魂铃", desc: "轻摇一下，全街厉鬼瞬间立正站好", mythic: false }
+      ]
+    },
+    dawn: {
+      checkin: [
+        { name: "【千米黎明光柱增幅透镜】", desc: "万丈金光撕裂永夜黑雾，方圆百里重现黎明希望！" },
+        { name: "【重装蒸汽机甲涡轮包】", desc: "蒸汽轰鸣、齿轮咬合，一拳轰碎永夜巨兽。" },
+        { name: "【全自动兵工厂产能翻倍】", desc: "光能步枪与防卫机兵源源不断下线。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "圣城·黎明巨神兵核心", desc: "唤醒百米蒸汽光辉泰坦，镇守人类最后防线", mythic: true },
+        { rarity: "UR·至尊", name: "高频震荡烈焰战斧", desc: "蒸汽加压一斧斩开永夜迷雾", mythic: true },
+        { rarity: "SSR·传说", name: "浮空蒸汽飞艇舰队图纸", desc: "在永夜天穹开辟绝对安全的空中航线", mythic: false },
+        { rarity: "SSR·传说", name: "永动发条能源核心", desc: "彻底解决灯塔城邦的能源焦虑", mythic: false }
+      ]
+    },
+    solar: {
+      checkin: [
+        { name: "【太阳耀斑超载电池×10】", desc: "永昼越毒辣，你的曜阳高达火力越逆天，直接破格 1000%！" },
+        { name: "【光速翼推进器维护包】", desc: "化作一道金色流光，十秒跨越整座废土都市。" },
+        { name: "【阳电子护盾充能卡】", desc: "站着不动硬吃核弹连漆都不掉一点。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "SSS级曜阳神机甲·终极形态", desc: "背生十二道光翼，一炮蒸发整片敌军阵地", mythic: true },
+        { rarity: "UR·至尊", name: "轨道太阳镜歼星系统", desc: "直接调动太空卫星折射三轮烈日定点打击", mythic: true },
+        { rarity: "SSR·传说", name: "绝对光学隐身涂层", desc: "在刺目永昼中彻底融入光线无影无踪", mythic: false },
+        { rarity: "SSR·传说", name: "超频光刃双剑", desc: "瞬间融穿任何重型复合装甲", mythic: false }
+      ]
+    },
+    eclipse: {
+      checkin: [
+        { name: "【人造星空投影仪升级芯片】", desc: "在永昼炼狱里造出极光与银河，一张门票卖出天价！" },
+        { name: "【暗物质隔热护罩能源】", desc: "地城内永远维持 23℃ 凉爽微风与惬意夜色。" },
+        { name: "【赛博不夜城霓虹商业券】", desc: "废土唯一繁华夜市，每日晶核黄金收到手软。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "终极日蚀法则权杖", desc: "挥手降下百里日蚀，剥夺一切强敌视野", mythic: true },
+        { rarity: "UR·至尊", name: "暗幕星穹地下不夜城", desc: "末世中最奢华安全的人类文明新都", mythic: true },
+        { rarity: "SSR·传说", name: "暗影跃迁传送门", desc: "在阴影覆盖之处瞬间自由折跃", mythic: false },
+        { rarity: "SSR·传说", name: "日蚀护卫暗影骑士团", desc: "无声无息清除所有试图捣乱的势力", mythic: false }
+      ]
+    },
+    supermarket: {
+      checkin: [
+        { name: "【全店货架零点暴击补满卡】", desc: "可乐、火锅底料、羽绒服、特效药堆成山，全城大佬排长队！" },
+        { name: "【店内绝对禁武无敌结界】", desc: "S级异能者敢在店里大声说话，直接被系统轰飞十公里。" },
+        { name: "【位面晶核双倍收银机】", desc: "今日营业额自动翻倍，轻松解锁全球连锁分店！" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "万界连锁无限总店权柄", desc: "末世首富就是你，所有基地主都得办你的黑金会员", mythic: true },
+        { rarity: "UR·至尊", name: "隐藏VIP贵宾休息区", desc: "自带温泉与美食自助，进门一小时收费十颗高阶晶核", mythic: true },
+        { rarity: "SSR·传说", name: "全能战斗型智能店员×6", desc: "既能温柔收银又能一巴掌拍飞闹事尸王", mythic: false },
+        { rarity: "SSR·传说", name: "位面进货直通车", desc: "一键同步和平世界最新款数码与美食", mythic: false }
+      ]
+    },
+    farm: {
+      checkin: [
+        { name: "【百倍生长灵泉甘露×50】", desc: "刚撒下种子三分钟直接结满发光灵果，产量暴击十倍！" },
+        { name: "【洗髓神级灵米丰收袋】", desc: "吃一碗增加十年内力，顶级强者愿拿全副身家求一顿饭。" },
+        { name: "【全自动丰收傀儡×10】", desc: "种田、浇水、采摘全托管，你只管躺椅上吃水果！" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "万亩太古灵脉黑土地", desc: "自带加速千倍时间流速，万物皆可种出神品", mythic: true },
+        { rarity: "UR·至尊", name: "SSS级异能觉醒神果树", desc: "一颗果子直接造就一位顶级异能战神", mythic: true },
+        { rarity: "SSR·传说", name: "随身和牛牧场与深海渔场", desc: "末世里实现和牛刺身与龙虾无限自由", mythic: false },
+        { rarity: "SSR·传说", name: "神农百草全图鉴", desc: "随手种出的草药都是救命神丹主材", mythic: false }
+      ]
+    },
+    necromancer: {
+      checkin: [
+        { name: "【变异暴君进化精血×10】", desc: "麾下普通丧尸原地进化为五米高钢铁巨像！" },
+        { name: "【百万尸潮统御增幅波】", desc: "精神覆盖半径暴涨至整座省城，万尸齐跪恭迎帝君！" },
+        { name: "【不死皇躯极速再生因子】", desc: "任何伤势一秒复原，彻底立于不败之地。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "至高丧尸皇王冠", desc: "号令天下百万变异尸王，废土生杀尽在一念之间", mythic: true },
+        { rarity: "UR·至尊", name: "暗影刺客尸王近卫队×12", desc: "速度堪比闪电，无声抹杀一切敌对基地首领", mythic: true },
+        { rarity: "SSR·传说", name: "亡灵全域共享视野", desc: "整座城市没有任何秘密能瞒过你的眼睛", mythic: false },
+        { rarity: "SSR·传说", name: "尸潮融合泰坦核心", desc: "紧急时刻召唤百米骨铠巨兽平推一切", mythic: false }
+      ]
+    },
+    vaccine: {
+      checkin: [
+        { name: "【100%完美抗体血清×20支】", desc: "一针逆转丧尸化，全人类安全区把你奉若创世神明！" },
+        { name: "【SSS级超级战士基因优化液】", desc: "无任何副作用，肉体潜能与寿命直接暴涨十倍！" },
+        { name: "【纳米细胞瞬时修复舱】", desc: "辐射病、断肢与绝症通通三分钟完美治愈。" }
+      ],
+      gacha: [
+        { rarity: "神级·唯一", name: "创世级完美双螺旋基因蓝图", desc: "引领人类跨越病毒灾难，全员跃迁为高维超人", mythic: true },
+        { rarity: "UR·至尊", name: "全自动无菌疫苗航母工厂", desc: "日产十万支完美血清，掌握文明重启的绝对权柄", mythic: true },
+        { rarity: "SSR·传说", name: "生物纳米净化无人机群", desc: "所过之处空气与水源毒素瞬间归零", mythic: false },
+        { rarity: "SSR·传说", name: "基因锁定向觉醒试剂", desc: "想觉醒什么异能就定制什么异能", mythic: false }
+      ]
+    }
+  };
 
   const STORAGE_KEY = "hongguo_super_system_cfg_v1";
 
@@ -3806,6 +4513,8 @@
     state.quests = deepClone(DEFAULT_QUESTS);
     const checkinBtn = document.getElementById("btn-checkin");
     if (checkinBtn) checkinBtn.textContent = "✨ 每日神级签到";
+    const checkinBox = document.getElementById("checkin-reward-box");
+    if (checkinBox) { checkinBox.classList.remove("show"); checkinBox.innerHTML = ""; }
     const gachaWrap = document.getElementById("gacha-results");
     if (gachaWrap) gachaWrap.innerHTML = "";
     closeConsole();
@@ -3891,39 +4600,78 @@
     showSkyBanner(`叮！恭喜宿主完成爽剧任务「${q.title}」，${q.reward}！`);
   }
 
+  function getThemeRewardPack() {
+    return THEME_REWARDS[config.theme] || THEME_REWARDS.gold;
+  }
+
   function handleCheckIn() {
+    const box = document.getElementById("checkin-reward-box");
     if (state.checkedIn) {
       SoundEngine.ding();
       HapticEngine.trigger("tap");
-      showSkyBanner("叮！今日已完成神级签到，明天再来领万倍暴击奖励！");
+      showSkyBanner("叮！今日主题专属签到已领取，切换新主题或重置后可再次签领！");
       return;
     }
     state.checkedIn = true;
-    state.power += 366666;
+    const bonus = Math.floor(Math.random() * 200000 + 366666);
+    state.power += bonus;
     const btn = document.getElementById("btn-checkin");
     btn.textContent = "✓ 今日已神级签到";
+
+    const pack = getThemeRewardPack();
+    const items = pack.checkin || [];
+    if (box) {
+      box.innerHTML = `
+        <div class="checkin-reward-head">✨ 叮！今日【${escapeHtml(config.systemName)}】百倍暴击签到奖励已到账（战力 +${bonus.toLocaleString("en-US")}）：</div>
+        ${items.map(it => `
+          <div class="checkin-reward-item">
+            <strong>${escapeHtml(it.name)}</strong>
+            <span class="checkin-reward-desc">${escapeHtml(it.desc)}</span>
+          </div>
+        `).join("")}
+      `;
+      box.classList.add("show");
+    }
+
     SoundEngine.fanfare();
     HapticEngine.trigger("gift");
-    spawnExplosion(W * 0.5, H * 0.45, 1.1);
+    triggerScreenFlash();
+    spawnExplosion(W * 0.5, H * 0.45, 1.25);
     applyConfigToUI();
-    showSkyBanner("✨ 叮！每日神级签到成功！触发百倍暴击，战力 +366,666！");
+    showSkyBanner(`✨ 叮！神级签到暴击成功！获得${items[0] ? items[0].name : "逆天大奖"}等 3 项主题专属重宝！`);
   }
 
-  function handleGacha() {
+  function handleGacha(count) {
+    const drawCount = count || 3;
+    const pack = getThemeRewardPack();
+    const themePool = (pack.gacha || []).slice();
+    const mergedPool = themePool.concat(themePool, GACHA_POOL); // Heavy bias toward current theme signature rewards!
+
     const picks = [];
-    for (let i = 0; i < 3; i++) {
-      picks.push(GACHA_POOL[Math.floor(Math.random() * GACHA_POOL.length)]);
+    const usedNames = new Set();
+    for (let i = 0; i < drawCount; i++) {
+      let pick = mergedPool[Math.floor(Math.random() * mergedPool.length)];
+      let tries = 0;
+      while (usedNames.has(pick.name) && tries < 10) {
+        pick = mergedPool[Math.floor(Math.random() * mergedPool.length)];
+        tries++;
+      }
+      usedNames.add(pick.name);
+      picks.push(pick);
     }
-    state.power += 250000;
+
+    const gain = drawCount * 118888;
+    state.power += gain;
     const wrap = document.getElementById("gacha-results");
     wrap.innerHTML = "";
     picks.forEach((p, idx) => {
       const card = document.createElement("div");
       card.className = "gacha-card" + (p.mythic ? " mythic" : "");
-      card.style.animationDelay = `${idx * 0.1}s`;
+      card.style.animationDelay = `${idx * 0.08}s`;
       card.innerHTML = `
         <div class="gacha-rarity">${escapeHtml(p.rarity)}</div>
         <div class="gacha-item-name">${escapeHtml(p.name)}</div>
+        <div class="gacha-item-desc">${escapeHtml(p.desc || "逆天秘宝，已自动存入宿主空间")}</div>
       `;
       wrap.appendChild(card);
     });
@@ -3931,9 +4679,10 @@
     if (hasMythic) triggerScreenFlash();
     SoundEngine.fanfare();
     HapticEngine.trigger("gacha");
-    spawnExplosion(W * 0.5, H * 0.62, hasMythic ? 1.4 : 0.9);
+    spawnExplosion(W * 0.5, H * 0.62, hasMythic ? 1.55 : 1.0);
     applyConfigToUI();
-    showSkyBanner(`🌌 叮！三连抽金光爆发！抽中【${picks[0].name}】等逆天秘宝！`);
+    const best = picks.find(p => p.mythic) || picks[0];
+    showSkyBanner(`🌌 叮！${drawCount}连抽金光裂空！爆出本主题神装【${best.name}】（战力 +${gain.toLocaleString("en-US")}）！`);
   }
 
   /* ==================== GOD CONSOLE (CUSTOMIZATION) ==================== */
@@ -4167,7 +4916,303 @@
       triggerShakeSurge();
     });
 
-    document.getElementById("btn-activate").addEventListener("click", startActivationSequence);
+    /* ==================== SOUL CONTRACT RITUAL ENGINE ==================== */
+    const ritualOverlay = document.getElementById("ritual-overlay");
+    const fpStage = document.getElementById("fp-stage");
+    const patStage = document.getElementById("pattern-stage");
+    const tabFp = document.getElementById("tab-ritual-fp");
+    const tabPat = document.getElementById("tab-ritual-pat");
+    const fpPad = document.getElementById("fingerprint-pad");
+    const fpRing = document.getElementById("fp-ring-fill");
+    const fpStatus = document.getElementById("fp-status");
+    const patCanvas = document.getElementById("ritual-draw-canvas");
+    const patCtx = patCanvas.getContext("2d");
+    const patStatus = document.getElementById("pat-status");
+
+    let ritualMode = "fingerprint";
+    let fpHolding = false;
+    let fpProgress = 0;
+    let fpRaf = null;
+    let fpLastTick = 0;
+    let fpLastVibe = 0;
+    let ritualCompleted = false;
+
+    // 3x3 Constellation Rune Nodes
+    const patNodes = [];
+    for (let row = 0; row < 3; row++) {
+      for (let col = 0; col < 3; col++) {
+        patNodes.push({ id: row * 3 + col, x: 48 + col * 80, y: 48 + row * 80 });
+      }
+    }
+    let patDrawing = false;
+    let patSelected = [];
+    let patCursor = null;
+
+    function setRitualMode(mode, isRandomInit) {
+      ritualMode = mode;
+      tabFp.classList.toggle("active", mode === "fingerprint");
+      tabPat.classList.toggle("active", mode === "pattern");
+      fpStage.style.display = mode === "fingerprint" ? "flex" : "none";
+      patStage.style.display = mode === "pattern" ? "flex" : "none";
+      document.getElementById("ritual-badge").textContent =
+        isRandomInit
+          ? `⚡ 本主题随机仪式 · ${mode === "fingerprint" ? "指纹契约" : "星轨绘阵"}`
+          : `⚡ 灵魂契约仪式 · ${mode === "fingerprint" ? "指纹契约" : "星轨绘阵"}`;
+      document.getElementById("ritual-title").textContent =
+        mode === "fingerprint" ? "按压指纹 · 签订灵魂契约" : "绘制阵法 · 铭刻灵魂印记";
+      document.getElementById("ritual-sub").textContent =
+        mode === "fingerprint"
+          ? `正在为【${config.systemName}】提取宿主生物灵魂特征，请长按指纹核心完成绑定！`
+          : `正在为【${config.systemName}】展开星轨法阵，请一笔连结至少 4 个节点启动契约！`;
+      resetFpState();
+      resetPatternState();
+      if (mode === "pattern") drawPatternBoard();
+    }
+
+    function openSoulRitual() {
+      if (isActivating) return;
+      ritualCompleted = false;
+      const randomMode = Math.random() < 0.5 ? "fingerprint" : "pattern";
+      setRitualMode(randomMode, true);
+      ritualOverlay.classList.add("show");
+      SoundEngine.ding();
+      HapticEngine.trigger("scan");
+    }
+
+    function closeSoulRitual() {
+      ritualOverlay.classList.remove("show");
+      resetFpState();
+      resetPatternState();
+    }
+
+    function completeSoulRitual(msg) {
+      if (ritualCompleted) return;
+      ritualCompleted = true;
+      SoundEngine.fanfare();
+      HapticEngine.trigger("gift");
+      triggerScreenFlash();
+      spawnExplosion(W * 0.5, H * 0.5, 1.35);
+      showSkyBanner(msg);
+      setTimeout(() => {
+        closeSoulRitual();
+        startActivationSequence();
+      }, 380);
+    }
+
+    // --- Mode A: Fingerprint Press & Hold ---
+    function resetFpState() {
+      fpHolding = false;
+      fpProgress = 0;
+      if (fpRaf) cancelAnimationFrame(fpRaf);
+      fpRaf = null;
+      fpPad.classList.remove("holding");
+      fpRing.style.strokeDashoffset = "528";
+      fpStatus.textContent = "请用手指长按上方指纹核心（约 1.2 秒）";
+    }
+
+    function stepFp(ts) {
+      if (!fpHolding || ritualCompleted) return;
+      if (!fpLastTick) fpLastTick = ts;
+      const dt = Math.min(80, ts - fpLastTick);
+      fpLastTick = ts;
+      fpProgress = Math.min(100, fpProgress + (dt / 1200) * 100);
+      fpRing.style.strokeDashoffset = String(528 * (1 - fpProgress / 100));
+      fpStatus.textContent = `灵魂指纹扫描契合中… ${Math.floor(fpProgress)}%`;
+
+      if (ts - fpLastVibe > 125) {
+        fpLastVibe = ts;
+        HapticEngine.trigger("touch");
+        SoundEngine.touchTick(fpProgress / 100);
+        const r = fpPad.getBoundingClientRect();
+        spawnTouchFeedback(r.left + r.width / 2 + (Math.random() - 0.5) * 40, r.top + r.height / 2 + (Math.random() - 0.5) * 40, true);
+      }
+
+      if (fpProgress >= 100) {
+        fpHolding = false;
+        fpPad.classList.remove("holding");
+        fpStatus.textContent = "⚡ 指纹契约锁定成功！";
+        completeSoulRitual("👆 叮！灵魂指纹认证 100% 通过，契约已铭刻天道！");
+        return;
+      }
+      fpRaf = requestAnimationFrame(stepFp);
+    }
+
+    function startFpHold(e) {
+      if (e) e.preventDefault();
+      if (ritualCompleted) return;
+      fpHolding = true;
+      fpLastTick = 0;
+      fpLastVibe = 0;
+      fpPad.classList.add("holding");
+      SoundEngine.touchTick(0.2);
+      HapticEngine.trigger("touch");
+      fpRaf = requestAnimationFrame(stepFp);
+    }
+
+    function stopFpHold() {
+      if (!fpHolding || ritualCompleted) return;
+      fpHolding = false;
+      fpPad.classList.remove("holding");
+      if (fpRaf) cancelAnimationFrame(fpRaf);
+      if (fpProgress < 100) {
+        fpProgress = 0;
+        fpRing.style.strokeDashoffset = "528";
+        fpStatus.textContent = "指纹中断！请持续长按直至进度环满格！";
+        SoundEngine.glitch();
+        HapticEngine.trigger("refuse");
+      }
+    }
+
+    fpPad.addEventListener("pointerdown", startFpHold);
+    window.addEventListener("pointerup", stopFpHold);
+    window.addEventListener("pointercancel", stopFpHold);
+    fpPad.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    // --- Mode B: 3x3 Rune Constellation Pattern ---
+    function resetPatternState() {
+      patDrawing = false;
+      patSelected = [];
+      patCursor = null;
+      patStatus.textContent = "一笔连结至少 4 个星轨节点，铭刻灵魂阵法";
+      drawPatternBoard();
+    }
+
+    function getPatCoords(e) {
+      const rect = patCanvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * patCanvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * patCanvas.height
+      };
+    }
+
+    function drawPatternBoard() {
+      const pal = getPalette();
+      patCtx.clearRect(0, 0, patCanvas.width, patCanvas.height);
+
+      // Faint outer magic circle
+      patCtx.save();
+      patCtx.strokeStyle = pal.primary;
+      patCtx.globalAlpha = 0.22;
+      patCtx.lineWidth = 1.5;
+      patCtx.setLineDash([8, 6]);
+      patCtx.beginPath();
+      patCtx.arc(128, 128, 114, 0, Math.PI * 2);
+      patCtx.stroke();
+      patCtx.restore();
+
+      // Connected energy beams
+      if (patSelected.length > 0) {
+        patCtx.save();
+        patCtx.strokeStyle = pal.primary;
+        patCtx.shadowColor = pal.primary;
+        patCtx.shadowBlur = 16;
+        patCtx.lineWidth = 5;
+        patCtx.lineCap = "round";
+        patCtx.lineJoin = "round";
+        patCtx.beginPath();
+        patSelected.forEach((nodeId, idx) => {
+          const n = patNodes[nodeId];
+          if (idx === 0) patCtx.moveTo(n.x, n.y);
+          else patCtx.lineTo(n.x, n.y);
+        });
+        if (patDrawing && patCursor) {
+          patCtx.lineTo(patCursor.x, patCursor.y);
+        }
+        patCtx.stroke();
+        patCtx.restore();
+      }
+
+      // Draw 9 rune nodes
+      patNodes.forEach(n => {
+        const active = patSelected.includes(n.id);
+        patCtx.save();
+        patCtx.beginPath();
+        patCtx.arc(n.x, n.y, active ? 18 : 14, 0, Math.PI * 2);
+        patCtx.fillStyle = active ? pal.primary : "rgba(255,255,255,0.08)";
+        patCtx.strokeStyle = active ? "#ffffff" : pal.primary;
+        patCtx.lineWidth = active ? 2.5 : 1.5;
+        if (active) {
+          patCtx.shadowColor = pal.primary;
+          patCtx.shadowBlur = 18;
+        }
+        patCtx.fill();
+        patCtx.stroke();
+
+        patCtx.beginPath();
+        patCtx.arc(n.x, n.y, active ? 6 : 4, 0, Math.PI * 2);
+        patCtx.fillStyle = active ? "#09060e" : pal.accent;
+        patCtx.fill();
+        patCtx.restore();
+      });
+    }
+
+    function checkPatHit(pt) {
+      for (let i = 0; i < patNodes.length; i++) {
+        const n = patNodes[i];
+        const dist = Math.hypot(pt.x - n.x, pt.y - n.y);
+        if (dist <= 28 && !patSelected.includes(n.id)) {
+          patSelected.push(n.id);
+          HapticEngine.trigger("touch");
+          SoundEngine.touchTick(patSelected.length / 8);
+          patStatus.textContent = `已点亮 ${patSelected.length} / 4 个星轨节点…`;
+          if (patSelected.length >= 6) {
+            patDrawing = false;
+            drawPatternBoard();
+            patStatus.textContent = "⚡ 星轨法阵已满盈，灵魂契约成立！";
+            completeSoulRitual("✍️ 叮！宿主亲绘灵魂星轨阵法成功，天道契约已生效！");
+          }
+          break;
+        }
+      }
+    }
+
+    patCanvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (ritualCompleted) return;
+      patDrawing = true;
+      patSelected = [];
+      patCursor = getPatCoords(e);
+      checkPatHit(patCursor);
+      drawPatternBoard();
+    });
+
+    patCanvas.addEventListener("pointermove", (e) => {
+      if (!patDrawing || ritualCompleted) return;
+      e.preventDefault();
+      patCursor = getPatCoords(e);
+      checkPatHit(patCursor);
+      drawPatternBoard();
+    });
+
+    function finishPatternDraw() {
+      if (!patDrawing || ritualCompleted) return;
+      patDrawing = false;
+      patCursor = null;
+      drawPatternBoard();
+      if (patSelected.length >= 4) {
+        patStatus.textContent = "⚡ 灵魂星轨阵法铭刻完成！";
+        completeSoulRitual("✍️ 叮！宿主亲绘灵魂星轨阵法成功，天道契约已生效！");
+      } else {
+        patStatus.textContent = `仅连结 ${patSelected.length} 个节点，请一笔连结至少 4 个星轨节点！`;
+        SoundEngine.glitch();
+        HapticEngine.trigger("refuse");
+        setTimeout(() => {
+          if (!patDrawing && !ritualCompleted) {
+            patSelected = [];
+            drawPatternBoard();
+          }
+        }, 420);
+      }
+    }
+
+    window.addEventListener("pointerup", finishPatternDraw);
+    window.addEventListener("pointercancel", finishPatternDraw);
+
+    tabFp.addEventListener("click", () => { setRitualMode("fingerprint", false); HapticEngine.trigger("tap"); });
+    tabPat.addEventListener("click", () => { setRitualMode("pattern", false); HapticEngine.trigger("tap"); });
+    document.getElementById("btn-ritual-cancel").addEventListener("click", () => { closeSoulRitual(); HapticEngine.trigger("tap"); });
+
+    document.getElementById("btn-activate").addEventListener("click", openSoulRitual);
     document.getElementById("btn-refuse").addEventListener("click", handleRefuse);
     document.getElementById("btn-breakthrough").addEventListener("click", handleBreakthrough);
     document.getElementById("btn-replay").addEventListener("click", replayIntro);
@@ -4191,7 +5236,8 @@
     });
 
     document.getElementById("btn-checkin").addEventListener("click", handleCheckIn);
-    document.getElementById("btn-gacha").addEventListener("click", handleGacha);
+    document.getElementById("btn-gacha").addEventListener("click", () => handleGacha(3));
+    document.getElementById("btn-gacha-5").addEventListener("click", () => handleGacha(5));
 
     // Top HUD toggles
     document.getElementById("btn-toggle-vibe").addEventListener("click", () => {
