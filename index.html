@@ -479,16 +479,31 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  html, body {
+  html {
     margin: 0;
     padding: 0;
     width: 100%;
-    min-height: 100%;
+    height: auto;
+    background: var(--bg-deep);
+    overflow-x: clip;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
+    height: auto;
     background: var(--bg-deep);
     color: var(--text-main);
     font-family: var(--font-display);
-    overflow-x: hidden;
+    overflow-x: clip;
+    overflow-y: visible;
     user-select: none;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
   }
 
   /* Background Canvas & Scanlines */
@@ -1622,14 +1637,28 @@
 
   .center-text { text-align: center; }
 
-  html, body {
-    overscroll-behavior-y: none;
-    touch-action: manipulation;
-  }
-
   #app-stage {
     min-height: 100dvh;
-    padding: calc(env(safe-area-inset-top, 0px) + 72px) 16px calc(env(safe-area-inset-bottom, 0px) + 40px);
+    padding: calc(env(safe-area-inset-top, 0px) + 72px) 16px calc(env(safe-area-inset-bottom, 0px) + 56px);
+  }
+
+  #app-stage.dashboard-mode {
+    align-items: flex-start;
+  }
+
+  #dashboard-view {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 48px);
+  }
+
+  .console-body {
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+  }
+
+  .scroll-grid-box {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
   }
 
   .top-hud {
@@ -1672,10 +1701,11 @@
       display: none;
     }
     .hud-pill {
-      padding: 7px 10px;
+      padding: 6px 8px;
       font-size: 11px;
       white-space: nowrap;
-      min-height: 34px;
+      min-height: 32px;
+      gap: 4px;
     }
     #app-stage {
       padding: calc(env(safe-area-inset-top, 0px) + 62px) 12px calc(env(safe-area-inset-bottom, 0px) + 28px);
@@ -3740,16 +3770,19 @@
 
   function enterDashboard() {
     state.activated = true;
+    document.getElementById("app-stage").classList.add("dashboard-mode");
     document.getElementById("act1-panel").style.display = "none";
     document.getElementById("dashboard-view").classList.add("show");
     document.getElementById("hud-mode-text").textContent = "SYSTEM // ACTIVE";
+    window.scrollTo({ top: 0, behavior: "instant" });
     applyConfigToUI();
     showSkyBanner(`叮！${formatSystemTitle(config.systemName)} 绑定成功，欢迎宿主【${config.hostName}】！`);
   }
 
-  function replayIntro() {
+  function replayIntro(silentBanner) {
     state.activated = false;
     state.refuseCount = 0;
+    document.getElementById("app-stage").classList.remove("dashboard-mode");
     const btnRefuse = document.getElementById("btn-refuse");
     btnRefuse.textContent = "拒绝绑定";
     btnRefuse.classList.remove("danger-mode");
@@ -3758,10 +3791,31 @@
     document.getElementById("dashboard-view").classList.remove("show");
     document.getElementById("act1-panel").style.display = "block";
     document.getElementById("hud-mode-text").textContent = "SOUL_LINK // READY";
+    window.scrollTo({ top: 0, behavior: "instant" });
     warpSpeed = 1;
+    if (!silentBanner) {
+      SoundEngine.ding();
+      HapticEngine.trigger("scan");
+      spawnExplosion(W * 0.5, H * 0.48, 0.7);
+    }
+  }
+
+  function restartSystemForThemeChange(bannerMsg) {
+    state.giftOpened = false;
+    state.checkedIn = false;
+    state.quests = deepClone(DEFAULT_QUESTS);
+    const checkinBtn = document.getElementById("btn-checkin");
+    if (checkinBtn) checkinBtn.textContent = "✨ 每日神级签到";
+    const gachaWrap = document.getElementById("gacha-results");
+    if (gachaWrap) gachaWrap.innerHTML = "";
+    closeConsole();
+    replayIntro(true);
+    applyConfigToUI();
+    triggerScreenFlash();
     SoundEngine.ding();
-    HapticEngine.trigger("scan");
-    spawnExplosion(W * 0.5, H * 0.48, 0.7);
+    HapticEngine.trigger("gift");
+    spawnExplosion(W * 0.5, H * 0.48, 1.25);
+    if (bannerMsg) showSkyBanner(bannerMsg);
   }
 
   /* ==================== REFUSE PRANK HANDLER ==================== */
@@ -4231,7 +4285,7 @@
       });
     });
 
-    // Random System Roulette
+    // Random System Roulette -> restarts system fresh
     document.getElementById("btn-random-preset").addEventListener("click", () => {
       const keys = Object.keys(PRESETS);
       const otherKeys = keys.filter(k => PRESETS[k].systemName !== config.systemName);
@@ -4239,15 +4293,10 @@
       config = deepClone(PRESETS[pickKey]);
       saveConfig();
       initStars();
-      applyConfigToUI();
-      triggerScreenFlash();
-      SoundEngine.fanfare();
-      HapticEngine.trigger("gift");
-      spawnExplosion(W * 0.5, H * 0.5, 1.35);
-      showSkyBanner(`🎲 命运轮盘锁定：${formatSystemTitle(config.systemName)}！`);
+      restartSystemForThemeChange(`🎲 命运轮盘锁定：${formatSystemTitle(config.systemName)}，系统已重启！`);
     });
 
-    // Presets
+    // Presets -> restarts system fresh
     document.querySelectorAll(".preset-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const key = btn.getAttribute("data-preset");
@@ -4255,23 +4304,18 @@
         config = deepClone(PRESETS[key]);
         saveConfig();
         initStars();
-        applyConfigToUI();
-        SoundEngine.ding();
-        HapticEngine.trigger("gift");
-        spawnExplosion(W * 0.5, H * 0.5, 1.1);
-        showSkyBanner(`✨ 已切换为爽剧预设：${formatSystemTitle(config.systemName)}`);
+        restartSystemForThemeChange(`✨ 已切换为${formatSystemTitle(config.systemName)}，请重新激活！`);
       });
     });
 
-    // Theme Chips
+    // Theme Chips -> restarts system fresh
     document.querySelectorAll(".theme-chip").forEach(btn => {
       btn.addEventListener("click", () => {
         config.theme = btn.getAttribute("data-theme-pick");
         saveConfig();
-        applyConfigToUI();
-        SoundEngine.ding();
-        HapticEngine.trigger("tap");
-        spawnExplosion(W * 0.5, H * 0.5, 0.85);
+        initStars();
+        const themeName = btn.textContent.trim();
+        restartSystemForThemeChange(`🎨 已切换【${themeName}】主题，系统已重新降临！`);
       });
     });
 
