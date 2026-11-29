@@ -1,0 +1,4307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#05040a" />
+<title>神级百亿返利系统 // 系统降临终端</title>
+<style>
+  :root {
+    --bg-deep: #05040a;
+    --bg-panel: rgba(14, 12, 22, 0.78);
+    --bg-card: rgba(22, 18, 32, 0.72);
+    --primary: #ffd700;
+    --secondary: #ff8c00;
+    --accent: #fff3b0;
+    --danger: #ff2a55;
+    --text-main: #fff8e7;
+    --text-muted: rgba(255, 240, 200, 0.72);
+    --border-glow: rgba(255, 215, 0, 0.55);
+    --shadow-primary: rgba(255, 215, 0, 0.45);
+    --shadow-secondary: rgba(255, 140, 0, 0.35);
+    --grid-color: rgba(255, 215, 0, 0.08);
+    --font-display: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+
+  [data-theme="cyber"] {
+    --bg-deep: #020612;
+    --bg-panel: rgba(6, 16, 36, 0.8);
+    --bg-card: rgba(10, 24, 52, 0.72);
+    --primary: #00f5ff;
+    --secondary: #d946ef;
+    --accent: #b8fbff;
+    --danger: #ff2a6d;
+    --text-main: #eefcff;
+    --text-muted: rgba(184, 244, 255, 0.72);
+    --border-glow: rgba(0, 245, 255, 0.6);
+    --shadow-primary: rgba(0, 245, 255, 0.5);
+    --shadow-secondary: rgba(217, 70, 239, 0.42);
+    --grid-color: rgba(0, 245, 255, 0.08);
+  }
+
+  [data-theme="xianxia"] {
+    --bg-deep: #0d0305;
+    --bg-panel: rgba(26, 8, 10, 0.82);
+    --bg-card: rgba(38, 12, 14, 0.74);
+    --primary: #ffb703;
+    --secondary: #ff3b30;
+    --accent: #ffe8a3;
+    --danger: #ff1e42;
+    --text-main: #fff5e6;
+    --text-muted: rgba(255, 224, 180, 0.75);
+    --border-glow: rgba(255, 183, 3, 0.65);
+    --shadow-primary: rgba(255, 183, 3, 0.5);
+    --shadow-secondary: rgba(255, 59, 48, 0.48);
+    --grid-color: rgba(255, 120, 40, 0.08);
+  }
+
+  [data-theme="crimson"] {
+    --bg-deep: #090103;
+    --bg-panel: rgba(24, 4, 10, 0.84);
+    --bg-card: rgba(36, 6, 14, 0.76);
+    --primary: #ff003c;
+    --secondary: #ff6b00;
+    --accent: #ffccd8;
+    --danger: #ff003c;
+    --text-main: #fff0f4;
+    --text-muted: rgba(255, 195, 210, 0.74);
+    --border-glow: rgba(255, 0, 60, 0.68);
+    --shadow-primary: rgba(255, 0, 60, 0.55);
+    --shadow-secondary: rgba(255, 107, 0, 0.4);
+    --grid-color: rgba(255, 0, 60, 0.09);
+  }
+
+  [data-theme="extreme"] {
+    --bg-deep: #040714;
+    --bg-panel: rgba(8, 14, 34, 0.82);
+    --bg-card: rgba(12, 22, 50, 0.74);
+    --primary: #38bdf8;
+    --secondary: #a855f7;
+    --accent: #e0f2fe;
+    --danger: #ff2a6d;
+    --text-main: #f0f9ff;
+    --text-muted: rgba(186, 230, 253, 0.76);
+    --border-glow: rgba(56, 189, 248, 0.68);
+    --shadow-primary: rgba(56, 189, 248, 0.52);
+    --shadow-secondary: rgba(168, 85, 247, 0.48);
+    --grid-color: rgba(56, 189, 248, 0.09);
+  }
+
+  [data-theme="healer"] {
+    --bg-deep: #02100a;
+    --bg-panel: rgba(5, 26, 18, 0.82);
+    --bg-card: rgba(8, 36, 25, 0.74);
+    --primary: #10b981;
+    --secondary: #34d399;
+    --accent: #d1fae5;
+    --danger: #ff3b5c;
+    --text-main: #ecfdf5;
+    --text-muted: rgba(167, 243, 208, 0.75);
+    --border-glow: rgba(16, 185, 129, 0.62);
+    --shadow-primary: rgba(16, 185, 129, 0.48);
+    --shadow-secondary: rgba(52, 211, 153, 0.38);
+    --grid-color: rgba(16, 185, 129, 0.08);
+  }
+
+  [data-theme="tycoon"] {
+    --bg-deep: #0a0314;
+    --bg-panel: rgba(20, 8, 36, 0.82);
+    --bg-card: rgba(30, 12, 52, 0.74);
+    --primary: #c084fc;
+    --secondary: #facc15;
+    --accent: #f3e8ff;
+    --danger: #ff2a55;
+    --text-main: #faf5ff;
+    --text-muted: rgba(233, 213, 255, 0.75);
+    --border-glow: rgba(192, 132, 252, 0.65);
+    --shadow-primary: rgba(192, 132, 252, 0.5);
+    --shadow-secondary: rgba(250, 204, 21, 0.42);
+    --grid-color: rgba(192, 132, 252, 0.09);
+  }
+
+  [data-theme="romance"] {
+    --bg-deep: #12040e;
+    --bg-panel: rgba(32, 8, 24, 0.82);
+    --bg-card: rgba(46, 12, 34, 0.74);
+    --primary: #ff2e93;
+    --secondary: #ff85c0;
+    --accent: #ffe0f0;
+    --danger: #ff1e42;
+    --text-main: #fff0f7;
+    --text-muted: rgba(255, 196, 224, 0.76);
+    --border-glow: rgba(255, 46, 147, 0.65);
+    --shadow-primary: rgba(255, 46, 147, 0.52);
+    --shadow-secondary: rgba(255, 133, 192, 0.42);
+    --grid-color: rgba(255, 46, 147, 0.09);
+  }
+
+  [data-theme="finance"] {
+    --bg-deep: #030d08;
+    --bg-panel: rgba(6, 24, 14, 0.84);
+    --bg-card: rgba(10, 34, 20, 0.76);
+    --primary: #00ff66;
+    --secondary: #ffe066;
+    --accent: #d9ffe8;
+    --danger: #ff2a55;
+    --text-main: #effff5;
+    --text-muted: rgba(178, 255, 210, 0.74);
+    --border-glow: rgba(0, 255, 102, 0.62);
+    --shadow-primary: rgba(0, 255, 102, 0.48);
+    --shadow-secondary: rgba(255, 224, 102, 0.38);
+    --grid-color: rgba(0, 255, 102, 0.09);
+  }
+
+  [data-theme="glutton"] {
+    --bg-deep: #020a14;
+    --bg-panel: rgba(5, 18, 36, 0.82);
+    --bg-card: rgba(8, 28, 52, 0.74);
+    --primary: #22d3ee;
+    --secondary: #3b82f6;
+    --accent: #cffafe;
+    --danger: #ff2a6d;
+    --text-main: #ecfeff;
+    --text-muted: rgba(165, 243, 252, 0.75);
+    --border-glow: rgba(34, 211, 238, 0.65);
+    --shadow-primary: rgba(34, 211, 238, 0.5);
+    --shadow-secondary: rgba(59, 130, 246, 0.45);
+    --grid-color: rgba(34, 211, 238, 0.09);
+  }
+
+  /* 6 Core Apocalypse Themes */
+  [data-theme="frost"] {
+    --bg-deep: #030b17;
+    --bg-panel: rgba(7, 22, 42, 0.84);
+    --bg-card: rgba(10, 32, 58, 0.76);
+    --primary: #7dd3fc;
+    --secondary: #0ea5e9;
+    --accent: #f0f9ff;
+    --danger: #ff3b5c;
+    --text-main: #f0f9ff;
+    --text-muted: rgba(186, 230, 253, 0.78);
+    --border-glow: rgba(125, 211, 252, 0.68);
+    --shadow-primary: rgba(125, 211, 252, 0.52);
+    --shadow-secondary: rgba(14, 165, 233, 0.45);
+    --grid-color: rgba(125, 211, 252, 0.09);
+  }
+  [data-theme="heatwave"] {
+    --bg-deep: #140502;
+    --bg-panel: rgba(38, 11, 4, 0.84);
+    --bg-card: rgba(52, 16, 6, 0.76);
+    --primary: #ff5500;
+    --secondary: #ffbe0b;
+    --accent: #ffe8cc;
+    --danger: #ff1e00;
+    --text-main: #fff4eb;
+    --text-muted: rgba(255, 206, 173, 0.78);
+    --border-glow: rgba(255, 85, 0, 0.68);
+    --shadow-primary: rgba(255, 85, 0, 0.54);
+    --shadow-secondary: rgba(255, 190, 11, 0.45);
+    --grid-color: rgba(255, 85, 0, 0.1);
+  }
+  [data-theme="eternalnight"] {
+    --bg-deep: #03020a;
+    --bg-panel: rgba(11, 9, 24, 0.88);
+    --bg-card: rgba(18, 14, 38, 0.78);
+    --primary: #818cf8;
+    --secondary: #4f46e5;
+    --accent: #e0e7ff;
+    --danger: #ff2a6d;
+    --text-main: #eef2ff;
+    --text-muted: rgba(199, 210, 254, 0.74);
+    --border-glow: rgba(129, 140, 248, 0.62);
+    --shadow-primary: rgba(129, 140, 248, 0.48);
+    --shadow-secondary: rgba(79, 70, 229, 0.44);
+    --grid-color: rgba(129, 140, 248, 0.08);
+  }
+  [data-theme="eternalday"] {
+    --bg-deep: #171104;
+    --bg-panel: rgba(40, 28, 8, 0.82);
+    --bg-card: rgba(56, 39, 10, 0.74);
+    --primary: #fde047;
+    --secondary: #fb923c;
+    --accent: #fefce8;
+    --danger: #ef4444;
+    --text-main: #fefce8;
+    --text-muted: rgba(254, 240, 138, 0.78);
+    --border-glow: rgba(253, 224, 71, 0.72);
+    --shadow-primary: rgba(253, 224, 71, 0.55);
+    --shadow-secondary: rgba(251, 146, 60, 0.45);
+    --grid-color: rgba(253, 224, 71, 0.1);
+  }
+  [data-theme="famine"] {
+    --bg-deep: #100c05;
+    --bg-panel: rgba(30, 23, 10, 0.84);
+    --bg-card: rgba(44, 34, 14, 0.76);
+    --primary: #eab308;
+    --secondary: #a16207;
+    --accent: #fef9c3;
+    --danger: #dc2626;
+    --text-main: #fefce8;
+    --text-muted: rgba(253, 230, 138, 0.75);
+    --border-glow: rgba(234, 179, 8, 0.65);
+    --shadow-primary: rgba(234, 179, 8, 0.48);
+    --shadow-secondary: rgba(161, 98, 7, 0.42);
+    --grid-color: rgba(234, 179, 8, 0.08);
+  }
+  [data-theme="zombie"] {
+    --bg-deep: #050c04;
+    --bg-panel: rgba(12, 26, 10, 0.85);
+    --bg-card: rgba(18, 38, 14, 0.76);
+    --primary: #84cc16;
+    --secondary: #22c55e;
+    --accent: #ecfccb;
+    --danger: #ff2a55;
+    --text-main: #f7fee7;
+    --text-muted: rgba(217, 249, 157, 0.75);
+    --border-glow: rgba(132, 204, 22, 0.66);
+    --shadow-primary: rgba(132, 204, 22, 0.52);
+    --shadow-secondary: rgba(34, 197, 94, 0.42);
+    --grid-color: rgba(132, 204, 22, 0.09);
+  }
+
+  /* 12 Expanded Apocalypse Themes */
+  [data-theme="iceberg"] {
+    --bg-deep: #040d14;
+    --bg-panel: rgba(10, 26, 38, 0.84);
+    --bg-card: rgba(14, 38, 54, 0.76);
+    --primary: #67e8f9;
+    --secondary: #64748b;
+    --accent: #ecfeff;
+    --danger: #f43f5e;
+    --text-main: #ecfeff;
+    --text-muted: rgba(165, 243, 252, 0.76);
+    --border-glow: rgba(103, 232, 249, 0.64);
+    --shadow-primary: rgba(103, 232, 249, 0.48);
+    --shadow-secondary: rgba(100, 116, 139, 0.42);
+    --grid-color: rgba(103, 232, 249, 0.08);
+  }
+  [data-theme="cryo"] {
+    --bg-deep: #02081c;
+    --bg-panel: rgba(6, 18, 52, 0.84);
+    --bg-card: rgba(10, 28, 72, 0.76);
+    --primary: #60a5fa;
+    --secondary: #e0f2fe;
+    --accent: #dbeafe;
+    --danger: #ff2a6d;
+    --text-main: #eff6ff;
+    --text-muted: rgba(191, 219, 254, 0.78);
+    --border-glow: rgba(96, 165, 250, 0.7);
+    --shadow-primary: rgba(96, 165, 250, 0.54);
+    --shadow-secondary: rgba(224, 242, 254, 0.4);
+    --grid-color: rgba(96, 165, 250, 0.09);
+  }
+  [data-theme="magma"] {
+    --bg-deep: #120404;
+    --bg-panel: rgba(34, 10, 8, 0.86);
+    --bg-card: rgba(48, 14, 10, 0.78);
+    --primary: #f97316;
+    --secondary: #dc2626;
+    --accent: #ffedd5;
+    --danger: #ff003c;
+    --text-main: #fff7ed;
+    --text-muted: rgba(254, 215, 170, 0.76);
+    --border-glow: rgba(249, 115, 22, 0.68);
+    --shadow-primary: rgba(249, 115, 22, 0.52);
+    --shadow-secondary: rgba(220, 38, 38, 0.48);
+    --grid-color: rgba(249, 115, 22, 0.09);
+  }
+  [data-theme="oasis"] {
+    --bg-deep: #08100d;
+    --bg-panel: rgba(14, 30, 24, 0.84);
+    --bg-card: rgba(20, 42, 34, 0.76);
+    --primary: #2dd4bf;
+    --secondary: #f59e0b;
+    --accent: #ccfbf1;
+    --danger: #ef4444;
+    --text-main: #f0fdfa;
+    --text-muted: rgba(153, 246, 228, 0.76);
+    --border-glow: rgba(45, 212, 191, 0.65);
+    --shadow-primary: rgba(45, 212, 191, 0.5);
+    --shadow-secondary: rgba(245, 158, 11, 0.42);
+    --grid-color: rgba(45, 212, 191, 0.08);
+  }
+  [data-theme="shadow"] {
+    --bg-deep: #090312;
+    --bg-panel: rgba(22, 8, 36, 0.86);
+    --bg-card: rgba(32, 12, 52, 0.78);
+    --primary: #a855f7;
+    --secondary: #ec4899;
+    --accent: #f3e8ff;
+    --danger: #ff0055;
+    --text-main: #faf5ff;
+    --text-muted: rgba(216, 180, 254, 0.76);
+    --border-glow: rgba(168, 85, 247, 0.68);
+    --shadow-primary: rgba(168, 85, 247, 0.54);
+    --shadow-secondary: rgba(236, 72, 153, 0.45);
+    --grid-color: rgba(168, 85, 247, 0.09);
+  }
+  [data-theme="dawn"] {
+    --bg-deep: #100904;
+    --bg-panel: rgba(32, 20, 10, 0.84);
+    --bg-card: rgba(46, 28, 14, 0.76);
+    --primary: #fbbf24;
+    --secondary: #d97706;
+    --accent: #fef3c7;
+    --danger: #ef4444;
+    --text-main: #fffbeb;
+    --text-muted: rgba(253, 230, 138, 0.76);
+    --border-glow: rgba(251, 191, 36, 0.66);
+    --shadow-primary: rgba(251, 191, 36, 0.5);
+    --shadow-secondary: rgba(217, 119, 6, 0.44);
+    --grid-color: rgba(251, 191, 36, 0.09);
+  }
+  [data-theme="solar"] {
+    --bg-deep: #140e02;
+    --bg-panel: rgba(36, 26, 6, 0.84);
+    --bg-card: rgba(50, 36, 8, 0.76);
+    --primary: #facc15;
+    --secondary: #fef08a;
+    --accent: #ffffff;
+    --danger: #f97316;
+    --text-main: #fefce8;
+    --text-muted: rgba(254, 240, 138, 0.8);
+    --border-glow: rgba(250, 204, 21, 0.74);
+    --shadow-primary: rgba(250, 204, 21, 0.58);
+    --shadow-secondary: rgba(254, 240, 138, 0.45);
+    --grid-color: rgba(250, 204, 21, 0.1);
+  }
+  [data-theme="eclipse"] {
+    --bg-deep: #060414;
+    --bg-panel: rgba(15, 12, 38, 0.86);
+    --bg-card: rgba(22, 18, 54, 0.78);
+    --primary: #f59e0b;
+    --secondary: #6366f1;
+    --accent: #fef3c7;
+    --danger: #ff2a55;
+    --text-main: #eef2ff;
+    --text-muted: rgba(199, 210, 254, 0.76);
+    --border-glow: rgba(245, 158, 11, 0.66);
+    --shadow-primary: rgba(245, 158, 11, 0.5);
+    --shadow-secondary: rgba(99, 102, 241, 0.48);
+    --grid-color: rgba(99, 102, 241, 0.09);
+  }
+  [data-theme="supermarket"] {
+    --bg-deep: #040d12;
+    --bg-panel: rgba(8, 24, 34, 0.84);
+    --bg-card: rgba(12, 34, 48, 0.76);
+    --primary: #fb7185;
+    --secondary: #38bdf8;
+    --accent: #ffe4e6;
+    --danger: #ff1e42;
+    --text-main: #fff1f2;
+    --text-muted: rgba(254, 205, 211, 0.78);
+    --border-glow: rgba(251, 113, 133, 0.66);
+    --shadow-primary: rgba(251, 113, 133, 0.52);
+    --shadow-secondary: rgba(56, 189, 248, 0.45);
+    --grid-color: rgba(56, 189, 248, 0.09);
+  }
+  [data-theme="farm"] {
+    --bg-deep: #031207;
+    --bg-panel: rgba(8, 30, 14, 0.84);
+    --bg-card: rgba(12, 44, 20, 0.76);
+    --primary: #4ade80;
+    --secondary: #a3e635;
+    --accent: #dcfce7;
+    --danger: #ef4444;
+    --text-main: #f0fdf4;
+    --text-muted: rgba(187, 247, 208, 0.78);
+    --border-glow: rgba(74, 222, 128, 0.66);
+    --shadow-primary: rgba(74, 222, 128, 0.52);
+    --shadow-secondary: rgba(163, 230, 53, 0.42);
+    --grid-color: rgba(74, 222, 128, 0.09);
+  }
+  [data-theme="necromancer"] {
+    --bg-deep: #040a08;
+    --bg-panel: rgba(10, 22, 18, 0.86);
+    --bg-card: rgba(14, 32, 26, 0.78);
+    --primary: #34d399;
+    --secondary: #8b5cf6;
+    --accent: #d1fae5;
+    --danger: #ff2a55;
+    --text-main: #ecfdf5;
+    --text-muted: rgba(167, 243, 208, 0.75);
+    --border-glow: rgba(52, 211, 153, 0.66);
+    --shadow-primary: rgba(52, 211, 153, 0.5);
+    --shadow-secondary: rgba(139, 92, 246, 0.46);
+    --grid-color: rgba(52, 211, 153, 0.09);
+  }
+  [data-theme="vaccine"] {
+    --bg-deep: #040b12;
+    --bg-panel: rgba(10, 24, 38, 0.84);
+    --bg-card: rgba(14, 36, 56, 0.76);
+    --primary: #e2e8f0;
+    --secondary: #06b6d4;
+    --accent: #ffffff;
+    --danger: #f43f5e;
+    --text-main: #f8fafc;
+    --text-muted: rgba(203, 213, 225, 0.8);
+    --border-glow: rgba(6, 182, 212, 0.68);
+    --shadow-primary: rgba(6, 182, 212, 0.52);
+    --shadow-secondary: rgba(226, 232, 240, 0.42);
+    --grid-color: rgba(6, 182, 212, 0.09);
+  }
+
+  /* Category Filter Tabs in Console */
+  .cat-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .cat-tab {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .cat-tab.active {
+    background: var(--primary);
+    color: #09060e;
+    border-color: var(--primary);
+    box-shadow: 0 0 12px var(--shadow-primary);
+  }
+  .scroll-grid-box {
+    max-height: 230px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-display);
+    overflow-x: hidden;
+    user-select: none;
+  }
+
+  /* Background Canvas & Scanlines */
+  #vfx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0.18) 85%);
+    -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0.18) 85%);
+  }
+
+  .scanlines {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  }
+
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(circle at center, transparent 42%, rgba(0, 0, 0, 0.78) 100%);
+  }
+
+  /* Screen Flash & Shockwave */
+  #screen-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at center, #ffffff 0%, var(--primary) 45%, transparent 80%);
+    transition: opacity 0.12s ease-out;
+  }
+
+  #screen-flash.active {
+    opacity: 0.92;
+  }
+
+  /* Screen Shake Animations */
+  @keyframes shakeLight {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-2px, 1px); }
+    50% { transform: translate(2px, -1px); }
+    75% { transform: translate(-1px, -2px); }
+  }
+  @keyframes shakeMedium {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    15% { transform: translate(-6px, 4px) rotate(-0.5deg); }
+    35% { transform: translate(6px, -5px) rotate(0.5deg); }
+    55% { transform: translate(-5px, -3px) rotate(-0.4deg); }
+    75% { transform: translate(5px, 4px) rotate(0.4deg); }
+  }
+  @keyframes shakeNuclear {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    10% { transform: translate(-12px, 8px) scale(1.015) rotate(-1deg); }
+    20% { transform: translate(11px, -10px) scale(1.02) rotate(1.1deg); }
+    30% { transform: translate(-14px, -7px) scale(1.01) rotate(-0.8deg); }
+    45% { transform: translate(12px, 9px) scale(1.015) rotate(0.9deg); }
+    60% { transform: translate(-8px, 6px) scale(1.005) rotate(-0.5deg); }
+    80% { transform: translate(6px, -5px) scale(1.002) rotate(0.4deg); }
+  }
+
+  .shake-light { animation: shakeLight 0.18s ease-out; }
+  .shake-medium { animation: shakeMedium 0.34s ease-out; }
+  .shake-nuclear { animation: shakeNuclear 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+
+  /* Top Floating Controls (Subtle & Unobtrusive) */
+  .top-hud {
+    position: fixed;
+    top: 12px;
+    left: 14px;
+    right: 14px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .hud-pill {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(8, 10, 18, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+    transition: all 0.25s ease;
+  }
+
+  .hud-pill.interactive {
+    cursor: pointer;
+    opacity: 0.76;
+  }
+  .hud-pill.interactive:hover {
+    opacity: 1;
+    border-color: var(--primary);
+    color: var(--text-main);
+    box-shadow: 0 0 16px var(--shadow-primary);
+    transform: translateY(-1px);
+  }
+
+  .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+    animation: pulseDot 1.6s infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.75); }
+  }
+
+  .haptic-wave {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 12px;
+  }
+  .haptic-wave span {
+    width: 2px;
+    height: 4px;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: height 0.1s ease;
+  }
+  .haptic-wave.firing span:nth-child(1) { height: 10px; animation: waveBar 0.22s infinite alternate; }
+  .haptic-wave.firing span:nth-child(2) { height: 13px; animation: waveBar 0.18s 0.05s infinite alternate; }
+  .haptic-wave.firing span:nth-child(3) { height: 9px; animation: waveBar 0.24s 0.1s infinite alternate; }
+  @keyframes waveBar {
+    from { transform: scaleY(0.4); }
+    to { transform: scaleY(1.3); }
+  }
+
+  /* Main Stage */
+  #app-stage {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 72px 16px 40px;
+  }
+
+  /* Holographic Panel Frame */
+  .holo-panel {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    background: var(--bg-panel);
+    border: 1.5px solid var(--border-glow);
+    border-radius: 18px;
+    padding: 34px 28px 30px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+      0 0 40px rgba(0, 0, 0, 0.75),
+      0 0 32px var(--shadow-primary),
+      inset 0 0 28px rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+    animation: panelFloatIn 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes panelFloatIn {
+    0% { opacity: 0; transform: scale(0.88) translateY(26px); filter: blur(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+  }
+
+  .holo-panel::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(125deg, transparent 20%, var(--primary) 50%, transparent 80%);
+    opacity: 0.12;
+    pointer-events: none;
+    animation: sheenSweep 4.2s linear infinite;
+  }
+
+  @keyframes sheenSweep {
+    0% { transform: translateX(-120%) skewX(-18deg); }
+    100% { transform: translateX(140%) skewX(-18deg); }
+  }
+
+  /* Sci-Fi Corner Brackets */
+  .corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: var(--primary);
+    border-style: solid;
+    pointer-events: none;
+    filter: drop-shadow(0 0 8px var(--primary));
+  }
+  .corner.tl { top: 8px; left: 8px; border-width: 3px 0 0 3px; border-radius: 4px 0 0 0; }
+  .corner.tr { top: 8px; right: 8px; border-width: 3px 3px 0 0; border-radius: 0 4px 0 0; }
+  .corner.bl { bottom: 8px; left: 8px; border-width: 0 0 3px 3px; border-radius: 0 0 0 4px; }
+  .corner.br { bottom: 8px; right: 8px; border-width: 0 3px 3px 0; border-radius: 0 0 4px 0; }
+
+  /* Act 1: Activation Screen */
+  .alert-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-glow);
+    color: var(--primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    box-shadow: 0 0 18px var(--shadow-primary);
+  }
+
+  .ding-line {
+    font-size: 15px;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+    font-weight: 600;
+    text-shadow: 0 0 12px var(--shadow-primary);
+  }
+
+  .system-title {
+    position: relative;
+    margin: 0 0 16px;
+    font-size: clamp(28px, 6vw, 44px);
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent) 32%, var(--primary) 68%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px var(--shadow-primary));
+  }
+
+  .glitch-active {
+    animation: glitchSkew 0.28s steps(2, end) infinite;
+  }
+  @keyframes glitchSkew {
+    0% { transform: translate(0, 0) skew(0deg); filter: drop-shadow(-3px 0 #ff003c) drop-shadow(3px 0 #00f5ff); }
+    33% { transform: translate(-3px, 1px) skew(-4deg); filter: drop-shadow(3px 0 #ff003c) drop-shadow(-3px 0 #00f5ff); }
+    66% { transform: translate(3px, -1px) skew(3deg); filter: drop-shadow(-2px 0 var(--primary)) drop-shadow(2px 0 var(--secondary)); }
+    100% { transform: translate(0, 0) skew(0deg); }
+  }
+
+  .hook-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-main);
+    margin: 0 0 22px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.34);
+    border-left: 3px solid var(--primary);
+    text-align: left;
+  }
+
+  .soul-meter {
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .soul-meter-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .soul-bar-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    position: relative;
+  }
+  .soul-bar-fill {
+    height: 100%;
+    width: 99.9%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--secondary), var(--primary), #ffffff);
+    box-shadow: 0 0 14px var(--primary);
+    animation: soulPulse 2s ease-in-out infinite;
+  }
+  @keyframes soulPulse {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.35); }
+  }
+
+  .spec-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 26px;
+  }
+  .spec-tag {
+    font-size: 12px;
+    padding: 4px 11px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .action-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+    position: relative;
+  }
+
+  .btn-activate {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    border-radius: 14px;
+    padding: 18px 26px;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: #09060e;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 45%, var(--secondary) 100%);
+    cursor: pointer;
+    box-shadow:
+      0 0 28px var(--shadow-primary),
+      0 8px 24px rgba(0, 0, 0, 0.5),
+      inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    animation: btnBreathe 2.2s ease-in-out infinite;
+  }
+  @keyframes btnBreathe {
+    0%, 100% { box-shadow: 0 0 24px var(--shadow-primary), 0 8px 24px rgba(0, 0, 0, 0.5); }
+    50% { box-shadow: 0 0 46px var(--shadow-primary), 0 0 70px var(--shadow-secondary); }
+  }
+  .btn-activate::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -60%;
+    width: 45%;
+    height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+    transform: rotate(24deg);
+    animation: btnShine 2.6s ease-in-out infinite;
+  }
+  @keyframes btnShine {
+    0% { left: -65%; }
+    45%, 100% { left: 135%; }
+  }
+  .btn-activate:hover {
+    transform: translateY(-2px) scale(1.02);
+    filter: brightness(1.12);
+  }
+  .btn-activate:active {
+    transform: scale(0.97);
+  }
+
+  .btn-refuse {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    padding: 13px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-refuse:hover {
+    border-color: var(--danger);
+    color: #ff9db0;
+    background: rgba(255, 42, 85, 0.12);
+  }
+  .btn-refuse.danger-mode {
+    border-color: var(--danger);
+    background: rgba(255, 0, 60, 0.22);
+    color: #ffffff;
+    box-shadow: 0 0 22px rgba(255, 0, 60, 0.55);
+  }
+
+  .refuse-warning {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--danger);
+    text-shadow: 0 0 12px rgba(255, 0, 60, 0.75);
+    text-align: center;
+  }
+
+  /* Act 2: Nuclear Activation Sequence Overlay */
+  #activation-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at center, rgba(16, 10, 26, 0.65) 0%, rgba(2, 2, 6, 0.94) 80%);
+    backdrop-filter: blur(8px);
+  }
+  #activation-overlay.show {
+    display: flex;
+  }
+
+  .core-reactor {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .reactor-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: var(--primary);
+    border-bottom-color: var(--secondary);
+    box-shadow: 0 0 26px var(--shadow-primary);
+    animation: spinCW 1.1s linear infinite;
+  }
+  .reactor-ring.r2 {
+    inset: 16px;
+    border-width: 2px;
+    border-left-color: #ffffff;
+    border-right-color: var(--primary);
+    animation: spinCCW 0.75s linear infinite;
+  }
+  .reactor-ring.r3 {
+    inset: 34px;
+    border-width: 2px;
+    border-style: dashed;
+    border-color: var(--accent);
+    animation: spinCW 1.8s linear infinite;
+  }
+  @keyframes spinCW { to { transform: rotate(360deg); } }
+  @keyframes spinCCW { to { transform: rotate(-360deg); } }
+
+  .reactor-percent {
+    font-family: var(--font-mono);
+    font-size: 38px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 24px var(--primary), 0 0 42px var(--secondary);
+  }
+
+  .act-status-text {
+    font-size: clamp(18px, 4.2vw, 24px);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-align: center;
+    text-shadow: 0 0 18px var(--shadow-primary);
+    margin-bottom: 18px;
+  }
+
+  .act-bar-wrap {
+    width: 100%;
+    max-width: 460px;
+    height: 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-glow);
+    overflow: hidden;
+    box-shadow: 0 0 22px var(--shadow-primary);
+  }
+  .act-bar-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--secondary), var(--primary), #ffffff);
+    box-shadow: 0 0 20px #ffffff;
+    transition: width 0.08s linear;
+  }
+
+  .act-log {
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    min-height: 20px;
+  }
+
+  /* Act 3: Host Control Dashboard */
+  #dashboard-view {
+    display: none;
+    width: 100%;
+    max-width: 1020px;
+    flex-direction: column;
+    gap: 18px;
+    animation: panelFloatIn 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #dashboard-view.show {
+    display: flex;
+  }
+
+  .dash-header {
+    position: relative;
+    background: var(--bg-panel);
+    border: 1.5px solid var(--border-glow);
+    border-radius: 18px;
+    padding: 22px 24px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 0 32px var(--shadow-primary);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    overflow: hidden;
+  }
+
+  .host-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .host-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--primary);
+    letter-spacing: 0.1em;
+  }
+  .host-title {
+    margin: 0;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent) 38%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 14px var(--shadow-primary));
+  }
+  .host-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .power-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .power-stat {
+    text-align: right;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.36);
+    border: 1px solid var(--border-glow);
+  }
+  .power-label {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+  .power-value {
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--primary);
+    text-shadow: 0 0 16px var(--shadow-primary);
+  }
+
+  .dash-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-mini {
+    border: 1px solid var(--border-glow);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-main);
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-mini:hover {
+    background: var(--primary);
+    color: #09060e;
+    box-shadow: 0 0 18px var(--shadow-primary);
+    transform: translateY(-1px);
+  }
+  .btn-mini.primary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #09060e;
+    border-color: transparent;
+    box-shadow: 0 0 18px var(--shadow-primary);
+  }
+
+  .dash-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 20px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+  .card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: 0.7;
+  }
+
+  .col-7 { grid-column: span 7; }
+  .col-5 { grid-column: span 5; }
+  .col-6 { grid-column: span 6; }
+
+  @media (max-width: 820px) {
+    .col-7, .col-5, .col-6 { grid-column: span 12; }
+    .power-stat { text-align: left; }
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Attributes List */
+  .attr-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .attr-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .attr-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+  }
+  .attr-name {
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .attr-val-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+  }
+  .attr-rank {
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #09060e;
+  }
+  .attr-bar-bg {
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .attr-bar-fg {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--secondary), var(--primary), #ffffff);
+    box-shadow: 0 0 12px var(--shadow-primary);
+    transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Starter Gift Box */
+  .gift-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 8px;
+    gap: 14px;
+  }
+  .gift-orb {
+    width: 112px;
+    height: 112px;
+    border-radius: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    background: radial-gradient(circle at 30% 30%, var(--accent), var(--primary) 55%, var(--secondary) 100%);
+    box-shadow: 0 0 36px var(--shadow-primary), 0 0 60px var(--shadow-secondary);
+    cursor: pointer;
+    transition: transform 0.25s ease;
+    animation: giftHover 2.2s ease-in-out infinite;
+  }
+  @keyframes giftHover {
+    0%, 100% { transform: translateY(0) rotate(-2deg) scale(1); }
+    50% { transform: translateY(-8px) rotate(2deg) scale(1.05); }
+  }
+  .gift-orb:hover {
+    transform: scale(1.1);
+  }
+  .gift-orb.opened {
+    animation: none;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-glow);
+    box-shadow: 0 0 20px var(--shadow-primary);
+    font-size: 40px;
+    width: 82px;
+    height: 82px;
+  }
+
+  .reward-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+  }
+  .reward-pill {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.36);
+    border: 1px solid var(--border-glow);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: rewardPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes rewardPop {
+    from { opacity: 0; transform: translateY(10px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Quests & Gacha */
+  .quest-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .quest-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: border-color 0.2s ease;
+  }
+  .quest-item:hover {
+    border-color: var(--border-glow);
+  }
+  .quest-item.done {
+    opacity: 0.62;
+    border-color: rgba(255, 255, 255, 0.06);
+  }
+  .quest-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .quest-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .quest-reward {
+    font-size: 12px;
+    color: var(--primary);
+  }
+
+  .gacha-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .gacha-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 8px;
+    min-height: 92px;
+  }
+  .gacha-card {
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.42);
+    border: 1px solid var(--border-glow);
+    text-align: center;
+    animation: rewardPop 0.35s ease both;
+  }
+  .gacha-card.mythic {
+    background: linear-gradient(145deg, rgba(255, 215, 0, 0.22), rgba(255, 60, 0, 0.18));
+    border-color: #ffd700;
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.42);
+  }
+  .gacha-rarity {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .gacha-item-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.35;
+  }
+
+  /* Sky Broadcast Banner ("叮！恭喜宿主...") */
+  #sky-banner {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-130%);
+    z-index: 85;
+    width: min(92vw, 660px);
+    padding: 14px 22px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(16, 12, 24, 0.94), rgba(34, 20, 12, 0.94));
+    border: 1.5px solid var(--primary);
+    box-shadow: 0 0 36px var(--shadow-primary), 0 12px 30px rgba(0, 0, 0, 0.7);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.04em;
+    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #sky-banner.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* God Console Drawer (Customization Panel) */
+  #console-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(5px);
+    display: none;
+  }
+  #console-backdrop.open { display: block; }
+
+  #god-console {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    width: min(94vw, 430px);
+    background: rgba(10, 11, 20, 0.96);
+    border-left: 1.5px solid var(--border-glow);
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.75);
+    transform: translateX(102%);
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+  }
+  #god-console.open {
+    transform: translateX(0);
+  }
+
+  .console-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .console-header h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .btn-close {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .btn-close:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .console-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  .field-input, .field-textarea, .field-select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field-input:focus, .field-textarea:focus, .field-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 12px var(--shadow-primary);
+  }
+  .field-select option {
+    background: #10121e;
+    color: #fff;
+  }
+  .field-textarea {
+    min-height: 76px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  .preset-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .preset-btn {
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+  }
+  .preset-btn:hover {
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .theme-chip {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .theme-chip.active {
+    border-color: var(--primary);
+    box-shadow: 0 0 14px var(--shadow-primary);
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .attr-editor-row {
+    display: grid;
+    grid-template-columns: 1fr 78px;
+    gap: 8px;
+  }
+
+  .console-footer {
+    padding: 14px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: rgba(8, 9, 16, 0.98);
+  }
+  .share-url-box {
+    display: none;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--border-glow);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    word-break: break-all;
+    max-height: 64px;
+    overflow-y: auto;
+    user-select: all;
+  }
+  .share-url-box.show { display: block; }
+
+  .footer-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .footer-btns button {
+    flex: 1;
+    justify-content: center;
+    padding: 11px 12px;
+  }
+
+  .center-text { text-align: center; }
+
+  html, body {
+    overscroll-behavior-y: none;
+    touch-action: manipulation;
+  }
+
+  #app-stage {
+    min-height: 100dvh;
+    padding: calc(env(safe-area-inset-top, 0px) + 72px) 16px calc(env(safe-area-inset-bottom, 0px) + 40px);
+  }
+
+  .top-hud {
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+  }
+
+  #sky-banner {
+    top: calc(env(safe-area-inset-top, 0px) + 60px);
+  }
+
+  .console-body {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .console-footer {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  }
+
+  @media (max-width: 640px) {
+    .top-hud {
+      left: 10px;
+      right: 10px;
+      gap: 6px;
+    }
+    #hud-link-status {
+      padding: 6px 9px;
+      flex-shrink: 0;
+    }
+    #hud-mode-text {
+      display: none;
+    }
+    .hud-right {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      gap: 6px;
+    }
+    .hud-right::-webkit-scrollbar {
+      display: none;
+    }
+    .hud-pill {
+      padding: 7px 10px;
+      font-size: 11px;
+      white-space: nowrap;
+      min-height: 34px;
+    }
+    #app-stage {
+      padding: calc(env(safe-area-inset-top, 0px) + 62px) 12px calc(env(safe-area-inset-bottom, 0px) + 28px);
+    }
+    .holo-panel {
+      padding: 24px 16px 22px;
+      border-radius: 16px;
+    }
+    .alert-badge {
+      font-size: 11px;
+      padding: 4px 11px;
+      margin-bottom: 14px;
+    }
+    .ding-line {
+      font-size: 13px;
+    }
+    .hook-desc {
+      font-size: 14px;
+      padding: 12px 13px;
+      margin-bottom: 18px;
+    }
+    .spec-tags {
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .spec-tag {
+      font-size: 11px;
+      padding: 4px 8px;
+    }
+    .action-row {
+      overflow: hidden;
+      padding: 4px 2px;
+    }
+    .btn-activate {
+      font-size: 18px;
+      padding: 16px 18px;
+    }
+    .btn-refuse {
+      padding: 12px 16px;
+      font-size: 13px;
+    }
+    .dash-header {
+      padding: 16px 15px;
+      gap: 12px;
+    }
+    .power-box {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .power-stat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      padding: 10px 14px;
+    }
+    .power-value {
+      font-size: 22px;
+    }
+    .dash-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .dash-actions .btn-mini {
+      justify-content: center;
+      padding: 9px 6px;
+      font-size: 12px;
+    }
+    .card {
+      padding: 16px 14px;
+    }
+    .quest-item {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .quest-item .btn-mini {
+      width: 100%;
+      justify-content: center;
+    }
+    .gacha-results {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .gacha-card {
+      padding: 8px 6px;
+    }
+    .gacha-item-name {
+      font-size: 11px;
+    }
+    #god-console {
+      width: 100vw;
+      border-left: none;
+    }
+    /* Prevent iOS Safari auto-zoom on input focus */
+    .field-input, .field-textarea, .field-select {
+      font-size: 16px;
+    }
+    .core-reactor {
+      width: 160px;
+      height: 160px;
+    }
+    .reactor-percent {
+      font-size: 32px;
+    }
+    #sky-banner {
+      font-size: 13px;
+      padding: 11px 14px;
+    }
+  }
+</style>
+</head>
+<body data-theme="gold">
+  <canvas id="vfx-canvas"></canvas>
+  <div class="bg-grid"></div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+  <div id="screen-flash"></div>
+
+  <!-- Sky Broadcast Banner -->
+  <div id="sky-banner" role="status" aria-live="polite"></div>
+
+  <!-- Top Minimal HUD -->
+  <header class="top-hud">
+    <div class="hud-pill" id="hud-link-status">
+      <span class="status-dot"></span>
+      <span id="hud-mode-text">SOUL_LINK // READY</span>
+      <span class="haptic-wave" id="haptic-wave" title="震动反馈波形">
+        <span></span><span></span><span></span>
+      </span>
+    </div>
+    <div class="hud-right">
+      <button class="hud-pill interactive" id="btn-shake-sensor" type="button" title="开启手机摇一摇或点击模拟摇一摇">
+        📱 <span id="shake-label">摇一摇:就绪</span>
+      </button>
+      <button class="hud-pill interactive" id="btn-toggle-vibe" type="button" title="切换超级手机震动">
+        📳 <span id="vibe-label">震动:狂暴</span>
+      </button>
+      <button class="hud-pill interactive" id="btn-toggle-sound" type="button" title="切换系统音效">
+        🔊 <span id="sound-label">音效:开</span>
+      </button>
+      <button class="hud-pill interactive" id="btn-open-console" type="button" title="自定义系统名称与特效">
+        ⚙️ 自定义
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Interactive Stage -->
+  <main id="app-stage">
+    <!-- ACT 1: Activation Modal -->
+    <section class="holo-panel center-text" id="act1-panel">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <div class="alert-badge">
+        <span>⚡</span>
+        <span id="ui-badge-text">高维系统降临 · 唯一灵魂锁定</span>
+      </div>
+
+      <div class="ding-line" id="ui-ding-line">叮！检测到唯一适配宿主，正在强行接入意识海……</div>
+      <h1 class="system-title" id="ui-system-title">【神级百亿返利系统】</h1>
+
+      <p class="hook-desc" id="ui-hook-desc">
+        宿主【天命主角】，系统已扫描到你的逆天潜质！绑定即刻解锁百倍暴击返利、满级神豪光环与新手至尊大礼包，是否立即激活本系统？
+      </p>
+
+      <div class="soul-meter">
+        <div class="soul-meter-top">
+          <span>灵魂契合度 SYNC RATE</span>
+          <span id="ui-sync-val">99.99% [天选唯一]</span>
+        </div>
+        <div class="soul-bar-track">
+          <div class="soul-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="spec-tags" id="ui-spec-tags">
+        <span class="spec-tag">✦ 触控电弧反馈</span>
+        <span class="spec-tag">✦ 摇一摇暴击</span>
+        <span class="spec-tag">✦ 超级马达连震</span>
+        <span class="spec-tag">✦ 天道认证</span>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-activate" id="btn-activate" type="button">
+          ⚡ 立即激活系统 ⚡
+        </button>
+        <button class="btn-refuse" id="btn-refuse" type="button">
+          拒绝绑定
+        </button>
+      </div>
+      <div class="refuse-warning" id="ui-refuse-warning"></div>
+    </section>
+
+    <!-- ACT 3: Activated Host Dashboard -->
+    <section id="dashboard-view">
+      <div class="dash-header">
+        <div class="corner tl"></div>
+        <div class="corner br"></div>
+        <div class="host-identity">
+          <div class="host-kicker">
+            <span class="status-dot"></span>
+            <span id="dash-status-tag">SYSTEM ONLINE // 灵魂永久绑定</span>
+          </div>
+          <h1 class="host-title" id="dash-system-name">【神级百亿返利系统】</h1>
+          <div class="host-sub">
+            当前宿主：<strong id="dash-host-name" style="color:var(--accent)">天命主角</strong> ·
+            当前境界：<strong id="dash-level" style="color:var(--primary)">LV.99 破界至尊</strong>
+          </div>
+        </div>
+
+        <div class="power-box">
+          <div class="power-stat">
+            <div class="power-label">综合战力 / 气运值</div>
+            <div class="power-value" id="dash-power">999,999</div>
+          </div>
+          <div class="dash-actions">
+            <button class="btn-mini primary" id="btn-breakthrough" type="button">⚡ 一键破境</button>
+            <button class="btn-mini" id="btn-replay" type="button">🔄 重播降临</button>
+            <button class="btn-mini" id="btn-dash-share" type="button">🔗 分享给朋友</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <!-- Attributes Panel -->
+        <div class="card col-7">
+          <div class="card-head">
+            <h3 class="card-title">📊 宿主逆天属性面板</h3>
+            <span class="spec-tag" id="attr-tier-tag">评级：SSS+ 超神</span>
+          </div>
+          <div class="attr-list" id="dash-attr-list"></div>
+        </div>
+
+        <!-- Starter Gift Box -->
+        <div class="card col-5">
+          <div class="card-head">
+            <h3 class="card-title">🎁 新手至尊大礼包</h3>
+            <button class="btn-mini" id="btn-reset-gift" type="button" style="padding:5px 10px;font-size:11px;">重置宝箱</button>
+          </div>
+          <div class="gift-stage">
+            <div class="gift-orb" id="gift-orb" role="button" tabindex="0" aria-label="开启新手大礼包">🎁</div>
+            <div id="gift-hint" style="font-size:13px;color:var(--text-muted);">点击高能宝箱，引爆新手逆天奖励！</div>
+            <div class="reward-list" id="gift-rewards"></div>
+          </div>
+        </div>
+
+        <!-- Quests -->
+        <div class="card col-6">
+          <div class="card-head">
+            <h3 class="card-title">⚔️ 爽剧主线任务 & 签到</h3>
+            <button class="btn-mini primary" id="btn-checkin" type="button" style="padding:6px 12px;font-size:12px;">✨ 每日神级签到</button>
+          </div>
+          <div class="quest-list" id="dash-quest-list"></div>
+        </div>
+
+        <!-- Mythic Gacha -->
+        <div class="card col-6">
+          <div class="card-head">
+            <h3 class="card-title">🌌 万界神级抽奖池</h3>
+            <button class="btn-mini primary" id="btn-gacha" type="button" style="padding:6px 12px;font-size:12px;">🔥 免费三连抽</button>
+          </div>
+          <div class="gacha-box">
+            <div style="font-size:13px;color:var(--text-muted);">必出 SSR / UR / 神级唯一道具，附带全屏金光震感！</div>
+            <div class="gacha-results" id="gacha-results"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ACT 2: Nuclear Activation Sequence -->
+  <div id="activation-overlay" aria-live="assertive">
+    <div class="core-reactor">
+      <div class="reactor-ring"></div>
+      <div class="reactor-ring r2"></div>
+      <div class="reactor-ring r3"></div>
+      <div class="reactor-percent" id="act-percent">0%</div>
+    </div>
+    <div class="act-status-text" id="act-status">正在抽取宇宙本源能量……</div>
+    <div class="act-bar-wrap">
+      <div class="act-bar-fill" id="act-bar-fill"></div>
+    </div>
+    <div class="act-log" id="act-log">INIT_SOUL_PROTOCOL_V9.9 // OVERCLOCK_READY</div>
+  </div>
+
+  <!-- God Console Drawer -->
+  <div id="console-backdrop"></div>
+  <aside id="god-console" aria-label="系统自定义控制台">
+    <div class="console-header">
+      <h2>⚙️ 上帝控制台 · 自定义系统</h2>
+      <button class="btn-close" id="btn-close-console" type="button" aria-label="关闭">✕</button>
+    </div>
+
+    <div class="console-body">
+      <div class="field-group">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div class="field-label">🔥 28大爆款爽剧 & 末世天灾系统预设</div>
+          <button class="btn-mini primary" id="btn-random-preset" type="button" style="padding:4px 10px;font-size:11px;">🎲 随机抽一个</button>
+        </div>
+        <div class="cat-tabs" id="preset-cat-tabs">
+          <button class="cat-tab active" data-cat="all" type="button">全部 (28)</button>
+          <button class="cat-tab" data-cat="classic" type="button">经典爽剧 (10)</button>
+          <button class="cat-tab" data-cat="apoc6" type="button">六大末世 (6)</button>
+          <button class="cat-tab" data-cat="apoc12" type="button">末世拓展 (12)</button>
+        </div>
+        <div class="preset-grid scroll-grid-box" id="preset-grid-box">
+          <!-- 10 Classic -->
+          <button class="preset-btn" data-preset="shenhao" data-cat="classic" type="button">💰 神级百亿返利系统</button>
+          <button class="preset-btn" data-preset="extreme" data-cat="classic" type="button">⚡ 极限破限超神系统</button>
+          <button class="preset-btn" data-preset="xianxia" data-cat="classic" type="button">⚔️ 万界修仙签到系统</button>
+          <button class="preset-btn" data-preset="cyber" data-cat="classic" type="button">🤖 超维黑科技学霸系统</button>
+          <button class="preset-btn" data-preset="crimson" data-cat="classic" type="button">🩸 末世禁忌轮回系统</button>
+          <button class="preset-btn" data-preset="healer" data-cat="classic" type="button">🌿 绝世神医透视系统</button>
+          <button class="preset-btn" data-preset="tycoon" data-cat="classic" type="button">👑 满级龙王赘婿系统</button>
+          <button class="preset-btn" data-preset="romance" data-cat="classic" type="button">💘 顶级攻略好感系统</button>
+          <button class="preset-btn" data-preset="finance" data-cat="classic" type="button">📈 未来股神预知系统</button>
+          <button class="preset-btn" data-preset="glutton" data-cat="classic" type="button">🐉 无限吞噬进化系统</button>
+          <!-- 6 Core Apocalypse -->
+          <button class="preset-btn" data-preset="frost" data-cat="apoc6" type="button">❄️ 末世极寒庇护所系统</button>
+          <button class="preset-btn" data-preset="heatwave" data-cat="apoc6" type="button">🔥 末世酷暑熔炉系统</button>
+          <button class="preset-btn" data-preset="eternalnight" data-cat="apoc6" type="button">🌑 永夜降临薪火系统</button>
+          <button class="preset-btn" data-preset="eternalday" data-cat="apoc6" type="button">☀️ 永昼灼日防线系统</button>
+          <button class="preset-btn" data-preset="famine" data-cat="apoc6" type="button">🌾 末世饥荒百倍囤货系统</button>
+          <button class="preset-btn" data-preset="zombie" data-cat="apoc6" type="button">🧟 丧尸危机军火堡垒系统</button>
+          <!-- 12 Expanded Apocalypse -->
+          <button class="preset-btn" data-preset="iceberg" data-cat="apoc12" type="button">🧊 冰川移动堡垒系统</button>
+          <button class="preset-btn" data-preset="cryo" data-cat="apoc12" type="button">💠 绝对零度冰皇系统</button>
+          <button class="preset-btn" data-preset="magma" data-cat="apoc12" type="button">🌋 地心熔岩地堡系统</button>
+          <button class="preset-btn" data-preset="oasis" data-cat="apoc12" type="button">💧 焦土神级绿洲系统</button>
+          <button class="preset-btn" data-preset="shadow" data-cat="apoc12" type="button">👁️ 永夜诡异收容系统</button>
+          <button class="preset-btn" data-preset="dawn" data-cat="apoc12" type="button">🕯️ 永夜机械灯塔系统</button>
+          <button class="preset-btn" data-preset="solar" data-cat="apoc12" type="button">🔆 永昼光能机甲系统</button>
+          <button class="preset-btn" data-preset="eclipse" data-cat="apoc12" type="button">🌘 遮天暗幕地城系统</button>
+          <button class="preset-btn" data-preset="supermarket" data-cat="apoc12" type="button">🛒 末世无限超市系统</button>
+          <button class="preset-btn" data-preset="farm" data-cat="apoc12" type="button">🌱 随身神级农场系统</button>
+          <button class="preset-btn" data-preset="necromancer" data-cat="apoc12" type="button">💀 丧尸军团主宰系统</button>
+          <button class="preset-btn" data-preset="vaccine" data-cat="apoc12" type="button">🧬 末世基因净化系统</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="inp-sys-name">系统名称（实时生效）</label>
+        <input class="field-input" id="inp-sys-name" type="text" placeholder="例如：神级百亿返利系统" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="inp-host-name">宿主称呼</label>
+        <input class="field-input" id="inp-host-name" type="text" placeholder="例如：天命主角 / 你的名字" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="inp-ding">顶部“叮！”提示语</label>
+        <input class="field-input" id="inp-ding" type="text" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="inp-hook">降临询问文案</label>
+        <textarea class="field-textarea" id="inp-hook"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="inp-refuse">拒绝按钮反套路警告台词</label>
+        <input class="field-input" id="inp-refuse" type="text" />
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">🎨 28套炫酷主题皮肤（可自由混搭）</div>
+        <div class="theme-grid scroll-grid-box">
+          <button class="theme-chip" data-theme-pick="gold" type="button"><span class="swatch" style="background:linear-gradient(135deg,#ffd700,#ff8c00)"></span>黑金神豪</button>
+          <button class="theme-chip" data-theme-pick="extreme" type="button"><span class="swatch" style="background:linear-gradient(135deg,#38bdf8,#a855f7)"></span>极限雷霆</button>
+          <button class="theme-chip" data-theme-pick="xianxia" type="button"><span class="swatch" style="background:linear-gradient(135deg,#ffb703,#ff3b30)"></span>天道修仙</button>
+          <button class="theme-chip" data-theme-pick="cyber" type="button"><span class="swatch" style="background:linear-gradient(135deg,#00f5ff,#d946ef)"></span>赛博科幻</button>
+          <button class="theme-chip" data-theme-pick="crimson" type="button"><span class="swatch" style="background:linear-gradient(135deg,#ff003c,#ff6b00)"></span>禁忌暗红</button>
+          <button class="theme-chip" data-theme-pick="healer" type="button"><span class="swatch" style="background:linear-gradient(135deg,#10b981,#34d399)"></span>翡翠神医</button>
+          <button class="theme-chip" data-theme-pick="tycoon" type="button"><span class="swatch" style="background:linear-gradient(135deg,#c084fc,#facc15)"></span>帝王紫金</button>
+          <button class="theme-chip" data-theme-pick="romance" type="button"><span class="swatch" style="background:linear-gradient(135deg,#ff2e93,#ff85c0)"></span>魅惑霓虹</button>
+          <button class="theme-chip" data-theme-pick="finance" type="button"><span class="swatch" style="background:linear-gradient(135deg,#00ff66,#ffe066)"></span>华尔街绿金</button>
+          <button class="theme-chip" data-theme-pick="glutton" type="button"><span class="swatch" style="background:linear-gradient(135deg,#22d3ee,#3b82f6)"></span>虚空冰蓝</button>
+          <button class="theme-chip" data-theme-pick="frost" type="button"><span class="swatch" style="background:linear-gradient(135deg,#7dd3fc,#0ea5e9)"></span>末世极寒</button>
+          <button class="theme-chip" data-theme-pick="heatwave" type="button"><span class="swatch" style="background:linear-gradient(135deg,#ff5500,#ffbe0b)"></span>末世酷暑</button>
+          <button class="theme-chip" data-theme-pick="eternalnight" type="button"><span class="swatch" style="background:linear-gradient(135deg,#818cf8,#4f46e5)"></span>深渊永夜</button>
+          <button class="theme-chip" data-theme-pick="eternalday" type="button"><span class="swatch" style="background:linear-gradient(135deg,#fde047,#fb923c)"></span>灼日永昼</button>
+          <button class="theme-chip" data-theme-pick="famine" type="button"><span class="swatch" style="background:linear-gradient(135deg,#eab308,#a16207)"></span>荒芜饥荒</button>
+          <button class="theme-chip" data-theme-pick="zombie" type="button"><span class="swatch" style="background:linear-gradient(135deg,#84cc16,#22c55e)"></span>生化僵尸</button>
+          <button class="theme-chip" data-theme-pick="iceberg" type="button"><span class="swatch" style="background:linear-gradient(135deg,#67e8f9,#64748b)"></span>冰川堡垒</button>
+          <button class="theme-chip" data-theme-pick="cryo" type="button"><span class="swatch" style="background:linear-gradient(135deg,#60a5fa,#e0f2fe)"></span>绝对零度</button>
+          <button class="theme-chip" data-theme-pick="magma" type="button"><span class="swatch" style="background:linear-gradient(135deg,#f97316,#dc2626)"></span>地心熔岩</button>
+          <button class="theme-chip" data-theme-pick="oasis" type="button"><span class="swatch" style="background:linear-gradient(135deg,#2dd4bf,#f59e0b)"></span>焦土绿洲</button>
+          <button class="theme-chip" data-theme-pick="shadow" type="button"><span class="swatch" style="background:linear-gradient(135deg,#a855f7,#ec4899)"></span>诡异收容</button>
+          <button class="theme-chip" data-theme-pick="dawn" type="button"><span class="swatch" style="background:linear-gradient(135deg,#fbbf24,#d97706)"></span>机械灯塔</button>
+          <button class="theme-chip" data-theme-pick="solar" type="button"><span class="swatch" style="background:linear-gradient(135deg,#facc15,#fef08a)"></span>光能机甲</button>
+          <button class="theme-chip" data-theme-pick="eclipse" type="button"><span class="swatch" style="background:linear-gradient(135deg,#f59e0b,#6366f1)"></span>遮天暗幕</button>
+          <button class="theme-chip" data-theme-pick="supermarket" type="button"><span class="swatch" style="background:linear-gradient(135deg,#fb7185,#38bdf8)"></span>无限超市</button>
+          <button class="theme-chip" data-theme-pick="farm" type="button"><span class="swatch" style="background:linear-gradient(135deg,#4ade80,#a3e635)"></span>神级农场</button>
+          <button class="theme-chip" data-theme-pick="necromancer" type="button"><span class="swatch" style="background:linear-gradient(135deg,#34d399,#8b5cf6)"></span>尸潮主宰</button>
+          <button class="theme-chip" data-theme-pick="vaccine" type="button"><span class="swatch" style="background:linear-gradient(135deg,#e2e8f0,#06b6d4)"></span>基因净化</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="sel-vfx">✨ 特效强度</label>
+        <select class="field-select" id="sel-vfx">
+          <option value="normal">标准模式（流畅炫酷）</option>
+          <option value="overdrive">狂暴模式（高密度粒子+高频闪电）</option>
+          <option value="inferno">显卡燃烧模式（极限全开！）</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="sel-vibe">📳 超级手机震动反馈</label>
+        <div style="display:flex;gap:8px;">
+          <select class="field-select" id="sel-vibe" style="flex:1;">
+            <option value="off">关闭震动</option>
+            <option value="standard">标准震感</option>
+            <option value="狂暴">狂暴震感（推荐）</option>
+            <option value="nuclear">震碎屏幕模式（极限连震！）</option>
+          </select>
+          <button class="btn-mini primary" id="btn-test-vibe" type="button">测试震动</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button class="btn-mini" id="btn-sim-shake" type="button" style="flex:1;justify-content:center;">📱 模拟摇一摇暴击</button>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);line-height:1.45;">
+          支持全屏手指触控电弧+微震、以及手机摇一摇暴击（iOS 需轻点顶部「摇一摇」授权传感器；安卓直接生效）。
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="inp-gifts">🎁 新手大礼包奖励（每行一条）</label>
+        <textarea class="field-textarea" id="inp-gifts"></textarea>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">📊 自定义宿主属性（名称 + 数值）</div>
+        <div id="attr-editor-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+
+    <div class="console-footer">
+      <div class="share-url-box" id="share-url-box"></div>
+      <div class="footer-btns">
+        <button class="btn-mini primary" id="btn-copy-share" type="button">🔗 生成并复制分享链接</button>
+        <button class="btn-mini" id="btn-reset-default" type="button">↺ 重置默认</button>
+      </div>
+    </div>
+  </aside>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ==================== PRESETS & DEFAULT CONFIG ==================== */
+  const PRESETS = {
+    shenhao: {
+      systemName: "神级百亿返利系统",
+      hostName: "天命主角",
+      dingText: "叮！检测到唯一适配宿主，正在强行接入意识海……",
+      hookDesc: "宿主【{host}】，检测到你正处于逆袭前夜！立即激活即可获得十倍消费返利、全球顶级黑卡与新手至尊大礼包，是否立刻绑定？",
+      refuseText: "警告：宿主拒绝无效！系统已开启强制灵魂绑定模式！",
+      theme: "gold",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【神级黑金无限卡】初始额度 100 亿（消费十倍返现）",
+        "【汤臣一品顶层空中别墅】产权证×1（已自动过户）",
+        "【顶级神豪气质光环】魅力与气场永久 +999%",
+        "【宗师级格斗精通】一拳击碎一切装逼反派"
+      ],
+      attrs: [
+        { name: "财力底蕴", val: 98 },
+        { name: "逆天颜值", val: 95 },
+        { name: "天命气运", val: 99 },
+        { name: "武力战魂", val: 92 },
+        { name: "神级悟性", val: 96 }
+      ]
+    },
+    xianxia: {
+      systemName: "万界修仙签到系统",
+      hostName: "荒古圣体",
+      dingText: "叮！天道金榜降临，检测到万古无一的混沌道胎……",
+      hookDesc: "宿主【{host}】，灵气复苏在即，大世之争已启！激活本系统每日签到即获太古神通、帝兵法宝与万年修为，是否即刻踏入仙途？",
+      refuseText: "天道威压降临：逆天机缘岂容拒绝，正在强行灌顶！",
+      theme: "xianxia",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【混沌青莲圣体】万法不侵，修炼速度暴涨 1000 倍",
+        "【诛仙古剑（极道帝兵）】剑意凌霄，斩断因果",
+        "【九转紫金神丹×99】突破境界零瓶颈",
+        "【太古缩地成寸步】瞬息万里，掌控虚空"
+      ],
+      attrs: [
+        { name: "修为境界", val: 97 },
+        { name: "混沌根骨", val: 99 },
+        { name: "剑道悟性", val: 95 },
+        { name: "大道气运", val: 98 },
+        { name: "神识威压", val: 94 }
+      ]
+    },
+    cyber: {
+      systemName: "超维黑科技学霸系统",
+      hostName: "首席造物主",
+      dingText: "DING // 量子意识链路已接通，高维文明数据库解锁中……",
+      hookDesc: "宿主【{host}】，欢迎接入来自 3000 年后的超维科技核心！激活即可掌握可控核聚变、强人工智能与星际引擎图纸，是否授权同步？",
+      refuseText: "ERROR_403：拒绝协议已被高维智脑覆写，强制同步启动！",
+      theme: "cyber",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【量子超脑算力模块】思维速度提升 5000%，过目不忘",
+        "【常温超导与可控核聚变全套图纸】一键震撼全球科学界",
+        "【纳米战甲原型机设计图】随身折叠，无视常规火力",
+        "【专属强人工智能管家】全网算力任意调遣"
+      ],
+      attrs: [
+        { name: "超维智商", val: 99 },
+        { name: "科研算力", val: 98 },
+        { name: "工程掌控", val: 95 },
+        { name: "黑客权限", val: 97 },
+        { name: "精神专注", val: 94 }
+      ]
+    },
+    crimson: {
+      systemName: "末世禁忌轮回系统",
+      hostName: "百世归来者",
+      dingText: "警告！血月降临倒计时归零，第 100 次轮回记忆已觉醒……",
+      hookDesc: "宿主【{host}】，前九十九世的遗憾由今生彻底清算！激活禁忌轮回系统，继承全部底牌与无限储物空间，是否立刻反杀命运？",
+      refuseText: "血色警告：退路已断，禁忌协议已强制接管你的灵魂！",
+      theme: "crimson",
+      vfxLevel: "inferno",
+      vibeLevel: "nuclear",
+      soundOn: true,
+      gifts: [
+        "【无限异次元堡垒空间】恒温保鲜，囤积亿万吨物资",
+        "【百世战斗本能传承】预判一切致命危机",
+        "【禁忌黑炎异能（SSS级）】焚尽一切变异兽与背叛者",
+        "【绝对忠诚契约书×3】收服末世顶级强者"
+      ],
+      attrs: [
+        { name: "异能强度", val: 99 },
+        { name: "生存底牌", val: 98 },
+        { name: "战斗直觉", val: 97 },
+        { name: "精神抗性", val: 96 },
+        { name: "冷酷决断", val: 95 }
+      ]
+    },
+    extreme: {
+      systemName: "极限破限超神系统",
+      hostName: "破界行者",
+      dingText: "⚡ 警告！人体基因锁全面解封，极限突破协议已强制加载……",
+      hookDesc: "宿主【{host}】，凡人的天花板只是你的起点！每次挑战极限均可触发 1000% 暴击成长、神经超频与无上限破境，是否立即引爆极限潜能？",
+      refuseText: "极限超载警告：肾上腺素已飙至 999%，系统拒绝你的退缩！",
+      theme: "extreme",
+      vfxLevel: "inferno",
+      vibeLevel: "nuclear",
+      soundOn: true,
+      gifts: [
+        "【第十重基因锁密钥】肉体与反应速度突破音速极限",
+        "【神经超频·子弹时间】危机瞬间周围时间减速 100 倍",
+        "【无限体能核心】永不力竭，越战越狂暴",
+        "【极限突破暴击卡×10】任何技能瞬间直达人类巅峰"
+      ],
+      attrs: [
+        { name: "极限爆发", val: 100 },
+        { name: "神经超频", val: 99 },
+        { name: "肉身强度", val: 98 },
+        { name: "意志抗压", val: 99 },
+        { name: "破限潜力", val: 100 }
+      ]
+    },
+    healer: {
+      systemName: "绝世神医透视系统",
+      hostName: "太乙圣手",
+      dingText: "叮！上古医仙传承觉醒，黄金透视灵瞳正在融入双眼……",
+      hookDesc: "宿主【{host}】，一针定生死，一眼辨乾坤！激活即可掌握失传九转金针、鉴宝透视神瞳与起死回生丹方，豪门大佬全城排队求诊，是否激活？",
+      refuseText: "医道天命不可违：神瞳灵气已冲入眉心，强制融合中！",
+      theme: "healer",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【黄金透视神瞳】万物病灶、古玩真伪、原石帝王绿一眼看穿",
+        "【上古九转鬼门金针】阎王要人三更死，一针留人到五更",
+        "【神农百草炼丹炉】随手炼制驻颜神丹与续命圣药",
+        "【豪门人脉通行令】全球顶级家族欠你一条救命之恩"
+      ],
+      attrs: [
+        { name: "医道圣手", val: 99 },
+        { name: "黄金透视", val: 98 },
+        { name: "鉴宝赌石", val: 97 },
+        { name: "灵气修为", val: 94 },
+        { name: "人脉威望", val: 96 }
+      ]
+    },
+    tycoon: {
+      systemName: "满级龙王赘婿系统",
+      hostName: "北境战神",
+      dingText: "叮！三年之期已到，十万黑甲铁骑与全球财团正在等待指令……",
+      hookDesc: "宿主【{host}】，受尽白眼的隐忍今日彻底终结！激活系统一键解锁至尊龙王令、百架武装直升机护航与全城顶级势力的臣服，是否立即归位？",
+      refuseText: "龙王殿全体震怒：恭迎龙王归位，岂容宵小阻拦！",
+      theme: "tycoon",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【至尊黑金龙王令】一声令下，全城千亿大佬三分钟内集结",
+        "【歪嘴战神无敌气场】反派一见面自动腿软跪地求饶",
+        "【百亿聘礼车队一键召唤】限量超跑排满整条主干道",
+        "【战神护体罡气】十步杀一人，千里不留行"
+      ],
+      attrs: [
+        { name: "战神威压", val: 100 },
+        { name: "暗网势力", val: 99 },
+        { name: "隐形资产", val: 98 },
+        { name: "打脸爽度", val: 100 },
+        { name: "王者气场", val: 99 }
+      ]
+    },
+    romance: {
+      systemName: "顶级攻略好感系统",
+      hostName: "全城白月光",
+      dingText: "💘 叮！心跳共鸣锁定，高维万人迷光环与读心术已就绪……",
+      hookDesc: "宿主【{host}】，告别舔狗剧本，从今天起由你掌控全场心动值！激活即可查看所有人的实时好感度与内心弹幕，是否立即开启高甜逆袭？",
+      refuseText: "心动警报：全城高冷男神/女神已对你产生强烈好奇，拒绝无效！",
+      theme: "romance",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【实时好感度雷达】头顶精准显示好感数值与隐藏攻略路线",
+        "【高阶读心弹幕眼】一眼看穿所有人的口是心非与真实想法",
+        "【氛围感绝世容颜卡】出场自带柔光滤镜，回头率 100%",
+        "【满分情商与钢琴宗师】随手弹奏即令全场沦陷"
+      ],
+      attrs: [
+        { name: "致命魅力", val: 99 },
+        { name: "读心直觉", val: 97 },
+        { name: "情绪掌控", val: 98 },
+        { name: "绝世颜值", val: 99 },
+        { name: "桃花气运", val: 100 }
+      ]
+    },
+    finance: {
+      systemName: "未来股神预知系统",
+      hostName: "华尔街收割机",
+      dingText: "📈 DING！时空金融终端已连接未来 7 天 K 线数据库……",
+      hookDesc: "宿主【{host}】，全球股市、期货与风口走势已对你完全透明！激活系统即刻锁定十连板妖股与百倍杠杆精准抄底机会，是否立即接管资本市场？",
+      refuseText: "交易指令锁定：千亿级暴涨行情倒计时 3 秒，系统已自动满仓！",
+      theme: "finance",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【未来7天精准K线图】涨停板与暴跌节点精确到秒",
+        "【十亿级免息启动资金】自带全球合规离岸信托通道",
+        "【顶级量化高频交易引擎】一毫秒完成全市场套利收割",
+        "【资本大鳄直觉】一眼看穿所有商业骗局与独角兽风口"
+      ],
+      attrs: [
+        { name: "未来预知", val: 100 },
+        { name: "资本杠杆", val: 98 },
+        { name: "做空魄力", val: 97 },
+        { name: "商业嗅觉", val: 99 },
+        { name: "资产增速", val: 100 }
+      ]
+    },
+    glutton: {
+      systemName: "无限吞噬进化系统",
+      hostName: "星海主宰",
+      dingText: "🐉 叮！检测到高能进化基因，万物吞噬熔炉正在苏醒……",
+      hookDesc: "宿主【{host}】，吞噬一切能量、天赋与法则，实现无上限血脉进化！从凡俗之躯一路进化至执掌星海的终极存在，是否立即开启进化之路？",
+      refuseText: "进化本能已接管：吞噬熔炉不可逆转，强制进化启动！",
+      theme: "glutton",
+      vfxLevel: "inferno",
+      vibeLevel: "nuclear",
+      soundOn: true,
+      gifts: [
+        "【太初吞噬熔炉】吸收万物精华，100% 转化为自身进化点",
+        "【九重血脉觉醒模块】一键解锁冰霜巨龙与虚空行者形态",
+        "【绝对适应护甲】承受过的任何伤害自动产生永久免疫",
+        "【星海感知领域】方圆百里能量波动尽在掌握"
+      ],
+      attrs: [
+        { name: "吞噬效率", val: 100 },
+        { name: "血脉纯度", val: 99 },
+        { name: "进化速度", val: 99 },
+        { name: "虚空抗性", val: 97 },
+        { name: "终极威能", val: 98 }
+      ]
+    },
+    /* === 6 CORE APOCALYPSE SYSTEMS === */
+    frost: {
+      systemName: "末世极寒庇护所系统",
+      hostName: "恒温领主",
+      dingText: "❄️ 警告！全球气温暴跌至 -90℃，极寒冰河纪元降临！",
+      hookDesc: "宿主【{host}】，窗外暴雪封城、万物冰封，而你的安全屋四季如春！立即激活解锁核聚变地暖、百亿吨火锅物资与SSS级防弹冰堡，是否绑定？",
+      refuseText: "极寒警报：寒潮将在 30 秒内冻裂门窗，系统已强制开启恒温护盾！",
+      theme: "frost",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【微型核聚变恒温地暖】室内永保 26℃，无视 -150℃ 极寒",
+        "【SSS级钛合金防爆安全屋】一键升级防核防暴徒",
+        "【百亿吨美食储物空间】现烤战斧牛排与沸腾火锅随手取出",
+        "【极寒免疫神级体质】徒步暴风雪如履平地"
+      ],
+      attrs: [
+        { name: "堡垒恒温", val: 100 },
+        { name: "抗寒免疫", val: 99 },
+        { name: "物资储备", val: 100 },
+        { name: "防御等级", val: 98 },
+        { name: "生存掌控", val: 99 }
+      ]
+    },
+    heatwave: {
+      systemName: "末世酷暑熔炉系统",
+      hostName: "冰霜霸主",
+      dingText: "🔥 警告！地表温度飙升至 +85℃，沥青融化、海洋沸腾！",
+      hookDesc: "宿主【{host}】，全球陷入炼狱酷暑，一瓶冰水堪比黄金！激活系统即刻拥有永动超导空调、无限冰泉与反辐射冷却护盾，是否立刻开启？",
+      refuseText: "高温预警：热浪已达致命临界值，制冷护盾正在强制接管！",
+      theme: "heatwave",
+      vfxLevel: "inferno",
+      vibeLevel: "nuclear",
+      soundOn: true,
+      gifts: [
+        "【超维永动制冷核心】全屋恒温 18℃，自带冰雾特效",
+        "【无限极地冰泉泉眼】冰镇肥宅快乐水与纯净冰水无限涌出",
+        "【反太阳风暴隔热穹顶】100% 反射紫外线与致命热辐射",
+        "【烈焰吸收熔炉】地表越热，你的战力与能源暴涨越快"
+      ],
+      attrs: [
+        { name: "制冷威能", val: 100 },
+        { name: "耐热抗性", val: 99 },
+        { name: "水源储量", val: 100 },
+        { name: "热能转化", val: 97 },
+        { name: "末世霸权", val: 98 }
+      ]
+    },
+    eternalnight: {
+      systemName: "永夜降临薪火系统",
+      hostName: "守夜至尊",
+      dingText: "🌑 警告！太阳熄灭，人类文明正式坠入无尽永夜！",
+      hookDesc: "宿主【{host}】，黑暗中无数未知存在正在苏醒，唯独你手中握着不灭薪火！激活系统点燃永夜灯塔、驱散一切诡异与暗影，是否立即点亮？",
+      refuseText: "永夜吞噬倒计时：黑暗逼近门扉，不灭薪火已自动燃起！",
+      theme: "eternalnight",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【不灭太初薪火种】照耀方圆十里，一切暗影诡异触之即灭",
+        "【夜视破妄神瞳】漆黑永夜中视物如白昼，洞察潜伏杀机",
+        "【永夜安全区结界】踏入光圈者自动恢复体力与理智值",
+        "【暗影吞噬斗篷】自由穿梭永夜禁区，百鬼避退"
+      ],
+      attrs: [
+        { name: "薪火亮度", val: 100 },
+        { name: "理智抗性", val: 99 },
+        { name: "夜视洞察", val: 98 },
+        { name: "驱魔威压", val: 99 },
+        { name: "阵营号召", val: 97 }
+      ]
+    },
+    eternalday: {
+      systemName: "永昼灼日防线系统",
+      hostName: "遮天主宰",
+      dingText: "☀️ 警告！地球停转，三轮烈日高悬天际，永昼炙烤永不落幕！",
+      hookDesc: "宿主【{host}】，无休止的强光与辐射令地表寸草不生，人类彻底丧失黑夜与睡眠！激活系统构筑星际遮光天幕，掌控全球最后一片清凉圣地，是否绑定？",
+      refuseText: "强光过载警告：太阳耀斑爆发在即，暗幕防线已强制展开！",
+      theme: "eternalday",
+      vfxLevel: "inferno",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【量子遮光天幕发生器】一键在头顶造出温柔星空与清爽微风",
+        "【反耀斑光子护盾】把致命太阳辐射 100% 转化为无限电能",
+        "【深眠静谧舱】在刺目永昼中独享顶级星级深度睡眠",
+        "【烈日聚焦射线炮】借永昼神光一键蒸发一切来犯强敌"
+      ],
+      attrs: [
+        { name: "遮光防御", val: 100 },
+        { name: "光能转化", val: 99 },
+        { name: "辐射免疫", val: 98 },
+        { name: "精神稳定", val: 99 },
+        { name: "武装火力", val: 97 }
+      ]
+    },
+    famine: {
+      systemName: "末世饥荒百倍囤货系统",
+      hostName: "万亿粮王",
+      dingText: "🌾 警告！全球农作物绝收，大饥荒降临，一包泡面换豪车！",
+      hookDesc: "宿主【{host}】，你提前重生回到饥荒前 7 天，并觉醒无限静止储物空间与百倍物资复制！激活即刻横扫全球粮仓，坐拥吃不完的满汉全席，是否激活？",
+      refuseText: "生存警告：距大饥荒爆发仅剩 10 秒，空间仓库已强制开启！",
+      theme: "famine",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【无限静止保鲜空间】存入热腾腾的烤鸭，十年后取出依然烫嘴",
+        "【万物百倍复制台】放进一袋大米，瞬间暴击返还一百袋",
+        "【全自动五星级中央厨房】意念下单，三秒出餐满汉全席",
+        "【黄金以物易物终端】一瓶矿泉水换顶级豪门传家宝"
+      ],
+      attrs: [
+        { name: "囤货规模", val: 100 },
+        { name: "复制暴击", val: 99 },
+        { name: "空间容量", val: 100 },
+        { name: "交易筹码", val: 99 },
+        { name: "生活品质", val: 100 }
+      ]
+    },
+    zombie: {
+      systemName: "丧尸危机军火堡垒系统",
+      hostName: "末世指挥官",
+      dingText: "🧟 警报！T病毒全城爆发，千万级尸潮正在向你所在大楼涌来！",
+      hookDesc: "宿主【{host}】，击杀一只丧尸奖励 100 积分，可无限兑换加特林、装甲战车与全自动机枪炮台！立即激活构建钢铁防线，开启无双割草模式，是否绑定？",
+      refuseText: "尸潮破门倒计时 3 秒！自动防卫炮台已强制部署！",
+      theme: "zombie",
+      vfxLevel: "inferno",
+      vibeLevel: "nuclear",
+      soundOn: true,
+      gifts: [
+        "【无限子弹电磁加特林】射速拉满，一秒清空整条街道尸潮",
+        "【全自动激光防卫炮塔×12】360° 无死角自动索敌爆头",
+        "【丧尸病毒绝对抗体】被尸王咬一口反而反向进化变强",
+        "【重装末日装甲房车】自带撞角与导弹发射巢，横推废土"
+      ],
+      attrs: [
+        { name: "火力覆盖", val: 100 },
+        { name: "病毒免疫", val: 100 },
+        { name: "爆头精准", val: 98 },
+        { name: "防线坚固", val: 99 },
+        { name: "割草爽度", val: 100 }
+      ]
+    },
+    /* === 12 EXPANDED APOCALYPSE SYSTEMS === */
+    iceberg: {
+      systemName: "冰川移动堡垒系统",
+      hostName: "极地舰长",
+      dingText: "🧊 叮！万里冰封无处可逃，你的巨型破冰陆地航母已点火就绪！",
+      hookDesc: "宿主【{host}】，固定安全屋终将被百米暴雪掩埋，唯有移动堡垒永生！激活解锁可升级核动力破冰列车，横穿冰川搜刮全城，是否登舰？",
+      refuseText: "引擎已点火：破冰巨兽不可停机，舰长权限强制移交！",
+      theme: "iceberg",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【核动力破冰陆地航母（初始版）】可一路吞噬废铁升级至千米巨舰",
+        "【热能等离子破冰钻头】百米坚冰一秒融穿",
+        "【车载温室生态车厢】冰原上也能吃新鲜草莓与西瓜",
+        "【全地形雪地无人机编队】自动侦查并搬运百公里内物资"
+      ],
+      attrs: [
+        { name: "舰体装甲", val: 99 },
+        { name: "破冰动力", val: 100 },
+        { name: "续航能源", val: 100 },
+        { name: "武装配置", val: 97 },
+        { name: "扩张速度", val: 98 }
+      ]
+    },
+    cryo: {
+      systemName: "绝对零度冰皇系统",
+      hostName: "寒渊冰帝",
+      dingText: "💠 叮！极寒并非毁灭而是加冕，SSS级绝对零度异能觉醒！",
+      hookDesc: "宿主【{host}】，别人在冰天雪地里瑟瑟发抖，而你一念之间冻结时空！激活成为极寒纪元唯一主宰，冰雪即你的无敌领域，是否加冕？",
+      refuseText: "寒霜王座已凝结：冰雪法则只认你为主，强制觉醒！",
+      theme: "cryo",
+      vfxLevel: "inferno",
+      vibeLevel: "nuclear",
+      soundOn: true,
+      gifts: [
+        "【绝对零度领域（SSS级）】念动之间冻结方圆千米一切敌人与子弹",
+        "【冰晶帝皇战甲】越冷防御越高，物理能量双重免疫",
+        "【霜龙召唤权杖】挥手凝结百米冰霜巨龙横扫废土",
+        "【冰心透彻神念】绝对冷静，免疫一切精神幻术"
+      ],
+      attrs: [
+        { name: "冰系法则", val: 100 },
+        { name: "领域范围", val: 99 },
+        { name: "寒冰魔力", val: 100 },
+        { name: "精神威压", val: 98 },
+        { name: "战力爆发", val: 99 }
+      ]
+    },
+    magma: {
+      systemName: "地心熔岩地堡系统",
+      hostName: "地底主宰",
+      dingText: "🌋 警报！地表沦为百摄氏度火海，深层地下城工程已自动启动！",
+      hookDesc: "宿主【{host}】，地表已无生机，百米地下才是人类最后的诺亚方舟！激活系统一键挖掘地下千米超级宫殿，抽干地热为我所用，是否开工？",
+      refuseText: "岩层钻探启动：地表热浪来袭，地堡舱门已为你强行开启！",
+      theme: "magma",
+      vfxLevel: "inferno",
+      vibeLevel: "nuclear",
+      soundOn: true,
+      gifts: [
+        "【量子盾构掘进机】一天挖出十万平方米恒温地下宫殿",
+        "【地热能源转换核心】把地表熔岩与地心高温转化为无限电力",
+        "【地下百层生态循环系统】空气清新、地下水循环净化",
+        "【黑曜石防核密封闸门】万斤巨门一关，地表恩怨与我无关"
+      ],
+      attrs: [
+        { name: "地堡深度", val: 100 },
+        { name: "地热能源", val: 100 },
+        { name: "结构坚固", val: 99 },
+        { name: "生态自循环", val: 98 },
+        { name: "领地规模", val: 97 }
+      ]
+    },
+    oasis: {
+      systemName: "焦土神级绿洲系统",
+      hostName: "圣泉创世者",
+      dingText: "💧 叮！赤地千里干涸龟裂，唯有你的领地涌出碧绿圣泉！",
+      hookDesc: "宿主【{host}】，在万物枯死的酷暑焦土上，一滴净水就能让豪门低头！激活系统召唤神级净水泉眼与遮天生命古树，建立末世唯一人间天堂，是否创造？",
+      refuseText: "生命之泉已破土而出：焦土在呼唤神迹，强制激活！",
+      theme: "oasis",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【神级净水灵泉】日产万吨冰凉甘泉，饮之强身健体延年益寿",
+        "【世界树幼苗】一夜间长成千米巨树，树荫下恒温 22℃",
+        "【人工降雨气象仪】随时在自家领地降下清凉甘霖",
+        "【绿洲领主契约】全废土顶尖人才争相宣誓效忠"
+      ],
+      attrs: [
+        { name: "水源产出", val: 100 },
+        { name: "绿洲面积", val: 98 },
+        { name: "生态治愈", val: 99 },
+        { name: "阵营声望", val: 100 },
+        { name: "资源垄断", val: 99 }
+      ]
+    },
+    shadow: {
+      systemName: "永夜诡异收容系统",
+      hostName: "禁忌典狱长",
+      dingText: "👁️ 叮！永夜降临百鬼夜行，最高权限【异常收容所】向你敞开！",
+      hookDesc: "宿主【{host}】，别人遇到诡异瑟瑟发抖，而你专抓灭世级鬼王打工！激活系统解锁因果律收容契约，所有诡异见你都得乖乖喊老板，是否上任？",
+      refuseText: "收容失效警告：十尊S级诡异正在门外排队等你签字收编！",
+      theme: "shadow",
+      vfxLevel: "inferno",
+      vibeLevel: "nuclear",
+      soundOn: true,
+      gifts: [
+        "【因果律收容手铐】无视诡异规则，强制锁死并驯服灭世级存在",
+        "【诡异规则解析眼】一眼看穿任何恐怖副本的生路与漏洞",
+        "【百鬼打工契约】抓来的厉鬼自动帮你看门、扫地、打反派",
+        "【绝对理智护符】SAN 值永久锁死 100%，永不堕落发疯"
+      ],
+      attrs: [
+        { name: "收容权限", val: 100 },
+        { name: "规则洞察", val: 99 },
+        { name: "诡异威慑", val: 100 },
+        { name: "理智上限", val: 100 },
+        { name: "暗影军团", val: 98 }
+      ]
+    },
+    dawn: {
+      systemName: "永夜机械灯塔系统",
+      hostName: "蒸汽先驱",
+      dingText: "🕯️ 叮！极暗永夜中，最后一座巨型机械黎明灯塔正在轰鸣重启！",
+      hookDesc: "宿主【{host}】，钢铁与光辉将撕裂永恒的黑夜！激活系统打造武装机械圣城，用探照光柱与蒸汽机甲建立人类新纪元，是否拉下总闸？",
+      refuseText: "总闸已自动闭合：黎明之光不可熄灭，全城齿轮开始运转！",
+      theme: "dawn",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【千米级黎明光柱灯塔】万丈金光刺破永夜，驱散百里迷雾",
+        "【重装蒸汽动力机甲】自带烈焰喷射器与高频震荡巨斧",
+        "【全自动兵工厂蓝图】源源不断生产光能步枪与防卫机器人",
+        "【人类火种总指挥权】成为永夜废土唯一的希望灯塔"
+      ],
+      attrs: [
+        { name: "光辉覆盖", val: 99 },
+        { name: "工业产能", val: 100 },
+        { name: "机甲战力", val: 98 },
+        { name: "能源储备", val: 99 },
+        { name: "文明火种", val: 100 }
+      ]
+    },
+    solar: {
+      systemName: "永昼光能机甲系统",
+      hostName: "曜阳机神",
+      dingText: "🔆 叮！检测到超标百万倍太阳光子流，光能神机核心充能至 1000%！",
+      hookDesc: "宿主【{host}】，永昼对凡人是灾难，对你的光能机甲却是无限外挂充电宝！激活召唤百米曜阳高达，永不掉电、一炮裂空，是否出击？",
+      refuseText: "光子核心过载：机甲已完成自动着装，出击指令不可取消！",
+      theme: "solar",
+      vfxLevel: "inferno",
+      vibeLevel: "nuclear",
+      soundOn: true,
+      gifts: [
+        "【SSS级曜阳神机甲】只要天上有太阳，护盾与火力永远满格",
+        "【阳电子轨道歼星炮】蓄力一秒，直接蒸发十公里内一切威胁",
+        "【光速翼推进系统】化作一道金光瞬间跨越整座城市",
+        "【绝对光学折射涂层】自带隐身与激光反弹双重神技"
+      ],
+      attrs: [
+        { name: "光子充能", val: 100 },
+        { name: "机甲火力", val: 100 },
+        { name: "机动速度", val: 99 },
+        { name: "护盾强度", val: 99 },
+        { name: "同步率", val: 100 }
+      ]
+    },
+    eclipse: {
+      systemName: "遮天暗幕地城系统",
+      hostName: "日蚀领主",
+      dingText: "🌘 叮！地表永昼炼狱不可居住，终极人造日蚀穹顶已解锁！",
+      hookDesc: "宿主【{host}】，你想看星空，天穹便化作星河；你想降黑夜，烈日便为之退避！激活掌控遮天暗幕与地下繁华都市，制定末世新秩序，是否激活？",
+      refuseText: "天穹暗幕已展开：日蚀领域锁定完毕，恭迎领主登基！",
+      theme: "eclipse",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【人造日蚀遮天穹顶】自由调节昼夜节律，重现绝美星空",
+        "【暗物质隔热护罩】外界 100℃ 烈日，城内微风拂面",
+        "【全息赛博地下夜市】末世中唯一灯火璀璨的不夜城",
+        "【日蚀法则权杖】一键剥夺敌方视野，陷入绝对黑暗"
+      ],
+      attrs: [
+        { name: "天幕掌控", val: 100 },
+        { name: "城市繁荣", val: 99 },
+        { name: "暗影法则", val: 98 },
+        { name: "科技等级", val: 99 },
+        { name: "领主权威", val: 100 }
+      ]
+    },
+    supermarket: {
+      systemName: "末世无限超市系统",
+      hostName: "神级店长",
+      dingText: "🛒 叮！全城断粮绝水，你的【位面无限超市】在废土闪亮开业！",
+      hookDesc: "宿主【{host}】，货架每日零点自动补满，店内绝对无敌禁武！不管外面是极寒、尸潮还是饥荒，大佬都得乖乖排队办会员卡，是否开业？",
+      refuseText: "系统提示：门口已排起十公里长队，卷帘门已自动升起！",
+      theme: "supermarket",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【绝对无敌防暴店铺】任何强者在店内动手瞬间化作飞灰",
+        "【每日无限刷新货架】零食、火锅、药品、羽绒服永不售罄",
+        "【位面晶核收银机】收取丧尸晶核与黄金，一键升级连锁分店",
+        "【自动清扫与智能店员】躺着数钱，坐享末世首富人生"
+      ],
+      attrs: [
+        { name: "货品全度", val: 100 },
+        { name: "店铺无敌", val: 100 },
+        { name: "每日流水", val: 99 },
+        { name: "顾客忠诚", val: 98 },
+        { name: "分店规模", val: 97 }
+      ]
+    },
+    farm: {
+      systemName: "随身神级农场系统",
+      hostName: "灵田庄主",
+      dingText: "🌱 叮！检测到末世土地荒漠化，百倍加速【随身灵泉农场】已绑定！",
+      hookDesc: "宿主【{host}】，外界颗粒无收，你的随身黑土地三分钟成熟一季灵米与神果！吃一口觉醒异能、卖一颗换一座城，是否立即开垦？",
+      refuseText: "灵田生机爆发：神级灵麦已自动成熟，请宿主立即收割！",
+      theme: "farm",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【万亩百倍加速黑土地】播种三分钟直接丰收，产量暴击十倍",
+        "【灵气洗髓神果树】吃一颗洗经伐髓，直接觉醒 SSS 级异能",
+        "【全自动丰收傀儡军团】播种、浇水、采摘全自动托管",
+        "【随身牧场与渔场】神户和牛与深海帝王蟹天天换着吃"
+      ],
+      attrs: [
+        { name: "作物增速", val: 100 },
+        { name: "灵气浓度", val: 99 },
+        { name: "亩产暴击", val: 100 },
+        { name: "空间面积", val: 98 },
+        { name: "生态霸权", val: 99 }
+      ]
+    },
+    necromancer: {
+      systemName: "丧尸军团主宰系统",
+      hostName: "尸潮帝君",
+      dingText: "💀 叮！百万尸潮并非你的敌人，而是向你跪拜的无敌亡灵大军！",
+      hookDesc: "宿主【{host}】，别人躲丧尸东奔西逃，而你直接融合丧尸皇血脉，一念号令百万变异尸王！激活登临废土王座，让所有背叛者颤抖，是否统御？",
+      refuseText: "尸皇威压扩散：方圆百里百万丧尸已单膝跪地，恭迎主宰！",
+      theme: "necromancer",
+      vfxLevel: "inferno",
+      vibeLevel: "nuclear",
+      soundOn: true,
+      gifts: [
+        "【至高尸皇统御权柄】一念操控百万丧尸与巨型暴君为你而战",
+        "【丧尸定向进化熔炉】把普通丧尸进化为钢铁巨像与暗影刺客",
+        "【不死再生皇躯】断肢秒愈，免疫一切常规致命伤",
+        "【亡灵共享视野】整座城市的每一只丧尸都是你的眼睛"
+      ],
+      attrs: [
+        { name: "尸潮规模", val: 100 },
+        { name: "统御精神", val: 100 },
+        { name: "变异进化", val: 99 },
+        { name: "不死再生", val: 99 },
+        { name: "废土震慑", val: 100 }
+      ]
+    },
+    vaccine: {
+      systemName: "末世基因净化系统",
+      hostName: "创世基因官",
+      dingText: "🧬 叮！终极基因序列解析完成，你成为全球唯一【完美进化体】！",
+      hookDesc: "宿主【{host}】，病毒是淘汰弱者的筛子，却是你登神的阶梯！激活解锁完美抗体疫苗合成台与基因优化液，既能拯救文明也能掌控生死，是否启动？",
+      refuseText: "DNA 双螺旋重塑中：完美基因锁已开启，进化不可逆转！",
+      theme: "vaccine",
+      vfxLevel: "overdrive",
+      vibeLevel: "狂暴",
+      soundOn: true,
+      gifts: [
+        "【100% 完美病毒血清合成仪】一针治愈感染，全人类奉你为神",
+        "【SSS级超级战士基因液】力量、速度、寿命全面进化十倍",
+        "【纳米级细胞修复仪】秒级愈合一切内伤外伤与辐射病",
+        "【全球安全区最高议会席位】掌握文明重启的最终话语权"
+      ],
+      attrs: [
+        { name: "基因纯度", val: 100 },
+        { name: "净化效率", val: 100 },
+        { name: "细胞再生", val: 99 },
+        { name: "科研算力", val: 98 },
+        { name: "文明威望", val: 100 }
+      ]
+    }
+  };
+
+  const DEFAULT_QUESTS = [
+    { id: "q1", title: "在众人嘲讽下淡定亮出隐藏底牌", reward: "战力 +188,888 · 气运暴涨", done: false },
+    { id: "q2", title: "一秒完成一个“小目标”震惊全场", reward: "财力突破上限 · 称号【幕后大佬】", done: false },
+    { id: "q3", title: "激活主角光环，收服顶级神级助力", reward: "全属性 +5% · 触发天道金光", done: false }
+  ];
+
+  const GACHA_POOL = [
+    { rarity: "神级·唯一", name: "主角绝对不败光环", mythic: true },
+    { rarity: "神级·唯一", name: "全球顶级财团 51% 控股权", mythic: true },
+    { rarity: "UR·至尊", name: "时间暂停怀表（冷却3秒）", mythic: true },
+    { rarity: "UR·至尊", name: "太古神兽·九霄金龙契约", mythic: true },
+    { rarity: "SSR·传说", name: "宗师级全能神医圣手", mythic: false },
+    { rarity: "SSR·传说", name: "反派降智领域（半径50米）", mythic: false },
+    { rarity: "SSR·传说", name: "百倍返利暴击体验卡", mythic: false },
+    { rarity: "SSR·传说", name: "未来24小时股市预知眼", mythic: false },
+    { rarity: "SSR·传说", name: "满级黑客量子终端", mythic: false }
+  ];
+
+  const STORAGE_KEY = "hongguo_super_system_cfg_v1";
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  let config = deepClone(PRESETS.shenhao);
+  let state = {
+    activated: false,
+    refuseCount: 0,
+    level: 99,
+    power: 999999,
+    giftOpened: false,
+    checkedIn: false,
+    quests: deepClone(DEFAULT_QUESTS),
+    gachaHistory: []
+  };
+
+  /* ==================== URL & STORAGE PERSISTENCE ==================== */
+  function encodeConfig(cfg) {
+    const json = JSON.stringify(cfg);
+    const bytes = new TextEncoder().encode(json);
+    let bin = "";
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeConfig(str) {
+    let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const json = new TextDecoder().decode(bytes);
+    return JSON.parse(json);
+  }
+
+  function loadInitialConfig() {
+    let loaded = null;
+    try {
+      const searchParams = new URLSearchParams(window.location.search);
+      const hashStr = window.location.hash || "";
+      let encoded = searchParams.get("sys");
+      if (!encoded && hashStr.includes("sys=")) {
+        encoded = hashStr.split("sys=")[1].split("&")[0];
+      }
+      if (encoded) {
+        loaded = decodeConfig(encoded);
+      }
+    } catch (e) {
+      loaded = null;
+    }
+
+    if (!loaded) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) loaded = JSON.parse(raw);
+      } catch (e) {
+        loaded = null;
+      }
+    }
+
+    if (loaded && typeof loaded === "object") {
+      config = Object.assign(deepClone(PRESETS.shenhao), loaded);
+      if (!Array.isArray(config.gifts) || !config.gifts.length) config.gifts = deepClone(PRESETS.shenhao.gifts);
+      if (!Array.isArray(config.attrs) || !config.attrs.length) config.attrs = deepClone(PRESETS.shenhao.attrs);
+    }
+  }
+
+  function saveConfig() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+    } catch (e) {
+      // Ignore storage restrictions in sandboxed environments
+    }
+  }
+
+  /* ==================== SUPER MOBILE HAPTIC ENGINE ==================== */
+  const HapticEngine = {
+    waveTimer: null,
+    scalePattern(pattern) {
+      if (config.vibeLevel === "off") return [];
+      const mult = config.vibeLevel === "nuclear" ? 1.55 : (config.vibeLevel === "狂暴" ? 1.15 : 0.72);
+      return pattern.map((ms, idx) => {
+        if (idx % 2 === 0) return Math.min(800, Math.max(15, Math.round(ms * mult)));
+        return Math.max(15, Math.round(ms * (config.vibeLevel === "nuclear" ? 0.8 : 1)));
+      });
+    },
+    trigger(type) {
+      if (config.vibeLevel === "off") return;
+      const patterns = {
+        tap: [22],
+        touch: [18],
+        drag: [12],
+        shake: [90, 25, 140, 25, 220, 30, 120],
+        scan: [35, 55, 35, 55, 65],
+        refuse: [65, 25, 95, 25, 130, 35, 180],
+        charge: [45, 130, 55, 100, 75, 75, 95, 50, 120, 35, 160, 25, 240],
+        explode: [320, 35, 240, 30, 180, 25, 140, 25, 95, 20, 70],
+        gift: [80, 30, 80, 30, 220, 35, 140],
+        task: [50, 30, 125],
+        gacha: [35, 35, 35, 35, 45, 35, 240]
+      };
+      const pat = this.scalePattern(patterns[type] || patterns.tap);
+
+      // Real Hardware Mobile Vibration API
+      try {
+        if (navigator && typeof navigator.vibrate === "function" && pat.length) {
+          navigator.vibrate(0);
+          navigator.vibrate(pat);
+        }
+      } catch (e) {}
+
+      // Visual Haptic Oscilloscope Pulse
+      const wave = document.getElementById("haptic-wave");
+      if (wave) {
+        wave.classList.add("firing");
+        clearTimeout(this.waveTimer);
+        const totalMs = Math.min(1800, pat.reduce((a, b) => a + b, 240));
+        this.waveTimer = setTimeout(() => wave.classList.remove("firing"), totalMs);
+      }
+
+      // Synced Screen Shake (works on iOS & Desktop too!)
+      if (type === "explode" || type === "shake") triggerScreenShake("nuclear");
+      else if (type === "refuse" || type === "gift" || type === "gacha") triggerScreenShake("medium");
+      else if (type === "task" || type === "tap") triggerScreenShake("light");
+    }
+  };
+
+  let shakeTimer = null;
+  function triggerScreenShake(level) {
+    const stage = document.getElementById("app-stage");
+    if (!stage) return;
+    stage.classList.remove("shake-light", "shake-medium", "shake-nuclear");
+    void stage.offsetWidth;
+    const cls = level === "nuclear" ? "shake-nuclear" : (level === "medium" ? "shake-medium" : "shake-light");
+    stage.classList.add(cls);
+    clearTimeout(shakeTimer);
+    shakeTimer = setTimeout(() => stage.classList.remove(cls), 650);
+  }
+
+  /* ==================== WEB AUDIO SYNTH ENGINE ==================== */
+  const SoundEngine = {
+    ctx: null,
+    ensure() {
+      if (!config.soundOn) return null;
+      try {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+        return this.ctx;
+      } catch (e) {
+        return null;
+      }
+    },
+    ding() {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [1760, 2637, 3520].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = i === 0 ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(i === 0 ? 0.18 : 0.06, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85 - i * 0.15);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.9);
+      });
+    },
+    glitch() {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.setValueAtTime(95, now + 0.06);
+      osc.frequency.setValueAtTime(220, now + 0.12);
+      osc.frequency.setValueAtTime(70, now + 0.18);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    },
+    chargeUp(durationSec) {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const sub = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(85, now);
+      osc.frequency.exponentialRampToValueAtTime(920, now + durationSec);
+
+      sub.type = "sine";
+      sub.frequency.setValueAtTime(48, now);
+      sub.frequency.exponentialRampToValueAtTime(140, now + durationSec);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(260, now);
+      filter.frequency.exponentialRampToValueAtTime(4800, now + durationSec);
+
+      gain.gain.setValueAtTime(0.02, now);
+      gain.gain.exponentialRampToValueAtTime(0.22, now + durationSec * 0.9);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+
+      osc.connect(filter);
+      sub.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      sub.start(now);
+      osc.stop(now + durationSec + 0.05);
+      sub.stop(now + durationSec + 0.05);
+    },
+    explode() {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      // Sub-bass impact drop
+      const boom = ctx.createOscillator();
+      const boomGain = ctx.createGain();
+      boom.type = "sine";
+      boom.frequency.setValueAtTime(150, now);
+      boom.frequency.exponentialRampToValueAtTime(28, now + 0.75);
+      boomGain.gain.setValueAtTime(0.38, now);
+      boomGain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+      boom.connect(boomGain);
+      boomGain.connect(ctx.destination);
+      boom.start(now);
+      boom.stop(now + 0.9);
+
+      // Filtered white noise blast
+      const bufSize = ctx.sampleRate * 0.6;
+      const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.18));
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const nf = ctx.createBiquadFilter();
+      nf.type = "bandpass";
+      nf.frequency.setValueAtTime(900, now);
+      nf.frequency.exponentialRampToValueAtTime(180, now + 0.55);
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.25, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+      noise.connect(nf);
+      nf.connect(ng);
+      ng.connect(ctx.destination);
+      noise.start(now);
+
+      // Celestial chord shimmer
+      [523.25, 659.25, 783.99, 1046.5, 1567.98].forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(f, now + 0.06 + idx * 0.04);
+        g.gain.setValueAtTime(0.001, now + 0.06 + idx * 0.04);
+        g.gain.exponentialRampToValueAtTime(0.09, now + 0.1 + idx * 0.04);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 1.3);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now + 0.06 + idx * 0.04);
+        osc.stop(now + 1.35);
+      });
+    },
+    fanfare() {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [587.33, 739.99, 880, 1174.66, 1760].forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(f, now + i * 0.065);
+        g.gain.setValueAtTime(0.001, now + i * 0.065);
+        g.gain.exponentialRampToValueAtTime(0.11, now + i * 0.065 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.55);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now + i * 0.065);
+        osc.stop(now + i * 0.065 + 0.6);
+      });
+    },
+    touchTick(pitchShift) {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sine";
+      const baseFreq = 880 + (pitchShift || 0) * 420;
+      osc.frequency.setValueAtTime(baseFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.055);
+      g.gain.setValueAtTime(0.055, now);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.075);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.08);
+    }
+  };
+
+  /* ==================== CANVAS 2D NUCLEAR VFX ENGINE ==================== */
+  const canvas = document.getElementById("vfx-canvas");
+  const ctx2d = canvas.getContext("2d");
+  let W = 0, H = 0, DPR = 1;
+  let warpSpeed = 1;
+  let stars = [];
+  let burstParticles = [];
+  let shockwaves = [];
+  let lightnings = [];
+  let trailParticles = [];
+  let animTime = 0;
+
+  const THEME_PALETTES = {
+    gold:    { primary: "#ffd700", secondary: "#ff8c00", accent: "#fff4c2", bg: "#05040a" },
+    cyber:   { primary: "#00f5ff", secondary: "#d946ef", accent: "#c7fbff", bg: "#020612" },
+    xianxia: { primary: "#ffb703", secondary: "#ff3b30", accent: "#ffe6a7", bg: "#0d0305" },
+    crimson: { primary: "#ff003c", secondary: "#ff6b00", accent: "#ffd0dc", bg: "#090103" },
+    extreme: { primary: "#38bdf8", secondary: "#a855f7", accent: "#e0f2fe", bg: "#040714" },
+    healer:  { primary: "#10b981", secondary: "#34d399", accent: "#d1fae5", bg: "#02100a" },
+    tycoon:  { primary: "#c084fc", secondary: "#facc15", accent: "#f3e8ff", bg: "#0a0314" },
+    romance: { primary: "#ff2e93", secondary: "#ff85c0", accent: "#ffe0f0", bg: "#12040e" },
+    finance: { primary: "#00ff66", secondary: "#ffe066", accent: "#d9ffe8", bg: "#030d08" },
+    glutton:      { primary: "#22d3ee", secondary: "#3b82f6", accent: "#cffafe", bg: "#020a14" },
+    frost:        { primary: "#7dd3fc", secondary: "#0ea5e9", accent: "#f0f9ff", bg: "#030b17" },
+    heatwave:     { primary: "#ff5500", secondary: "#ffbe0b", accent: "#ffe8cc", bg: "#140502" },
+    eternalnight: { primary: "#818cf8", secondary: "#4f46e5", accent: "#e0e7ff", bg: "#03020a" },
+    eternalday:   { primary: "#fde047", secondary: "#fb923c", accent: "#fefce8", bg: "#171104" },
+    famine:       { primary: "#eab308", secondary: "#a16207", accent: "#fef9c3", bg: "#100c05" },
+    zombie:       { primary: "#84cc16", secondary: "#22c55e", accent: "#ecfccb", bg: "#050c04" },
+    iceberg:      { primary: "#67e8f9", secondary: "#64748b", accent: "#ecfeff", bg: "#040d14" },
+    cryo:         { primary: "#60a5fa", secondary: "#e0f2fe", accent: "#dbeafe", bg: "#02081c" },
+    magma:        { primary: "#f97316", secondary: "#dc2626", accent: "#ffedd5", bg: "#120404" },
+    oasis:        { primary: "#2dd4bf", secondary: "#f59e0b", accent: "#ccfbf1", bg: "#08100d" },
+    shadow:       { primary: "#a855f7", secondary: "#ec4899", accent: "#f3e8ff", bg: "#090312" },
+    dawn:         { primary: "#fbbf24", secondary: "#d97706", accent: "#fef3c7", bg: "#100904" },
+    solar:        { primary: "#facc15", secondary: "#fef08a", accent: "#ffffff", bg: "#140e02" },
+    eclipse:      { primary: "#f59e0b", secondary: "#6366f1", accent: "#fef3c7", bg: "#060414" },
+    supermarket:  { primary: "#fb7185", secondary: "#38bdf8", accent: "#ffe4e6", bg: "#040d12" },
+    farm:         { primary: "#4ade80", secondary: "#a3e635", accent: "#dcfce7", bg: "#031207" },
+    necromancer:  { primary: "#34d399", secondary: "#8b5cf6", accent: "#d1fae5", bg: "#040a08" },
+    vaccine:      { primary: "#e2e8f0", secondary: "#06b6d4", accent: "#ffffff", bg: "#040b12" }
+  };
+
+  const DAO_GLYPHS = ["乾", "坤", "震", "巽", "坎", "离", "艮", "兑", "天", "道", "破", "界"];
+
+  function getPalette() {
+    return THEME_PALETTES[config.theme] || THEME_PALETTES.gold;
+  }
+
+  function getVfxMultiplier() {
+    if (config.vfxLevel === "inferno") return 1.85;
+    if (config.vfxLevel === "overdrive") return 1.25;
+    return 0.72;
+  }
+
+  function resizeCanvas() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    ctx2d.setTransform(DPR, 0, 0, DPR, 0, 0);
+    initStars();
+  }
+
+  function initStars() {
+    const baseStars = W < 640 ? 95 : 150;
+    const count = Math.floor(baseStars * getVfxMultiplier());
+    stars = [];
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: (Math.random() - 0.5) * W * 1.6,
+        y: (Math.random() - 0.5) * H * 1.6,
+        z: Math.random() * 900 + 80,
+        size: Math.random() * 1.8 + 0.6
+      });
+    }
+  }
+
+  function spawnExplosion(cx, cy, powerScale) {
+    const pal = getPalette();
+    const mult = getVfxMultiplier() * (powerScale || 1);
+    const count = Math.min(260, Math.floor(95 * mult));
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = (Math.random() * 10 + 2.5) * (powerScale || 1);
+      burstParticles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: 1,
+        decay: Math.random() * 0.018 + 0.01,
+        size: Math.random() * 3.8 + 1.2,
+        color: i % 3 === 0 ? "#ffffff" : (i % 2 === 0 ? pal.primary : pal.secondary)
+      });
+    }
+    shockwaves.push({
+      x: cx,
+      y: cy,
+      r: 12,
+      maxR: Math.max(W, H) * (0.45 * (powerScale || 1)),
+      alpha: 0.95,
+      color: pal.primary,
+      lineWidth: 5
+    });
+    shockwaves.push({
+      x: cx,
+      y: cy,
+      r: 4,
+      maxR: Math.max(W, H) * (0.32 * (powerScale || 1)),
+      alpha: 0.85,
+      color: "#ffffff",
+      lineWidth: 2.5
+    });
+    for (let j = 0; j < Math.ceil(4 * (powerScale || 1)); j++) {
+      const ang = Math.random() * Math.PI * 2;
+      const dist = Math.min(W, H) * 0.55;
+      spawnLightning(cx, cy, cx + Math.cos(ang) * dist, cy + Math.sin(ang) * dist);
+    }
+  }
+
+  function spawnLightning(x1, y1, x2, y2) {
+    const pal = getPalette();
+    const pts = [{ x: x1, y: y1 }];
+    const segs = 10;
+    for (let i = 1; i < segs; i++) {
+      const t = i / segs;
+      const jitter = 34;
+      pts.push({
+        x: x1 + (x2 - x1) * t + (Math.random() - 0.5) * jitter,
+        y: y1 + (y2 - y1) * t + (Math.random() - 0.5) * jitter
+      });
+    }
+    pts.push({ x: x2, y: y2 });
+    lightnings.push({ pts, life: 1, color: Math.random() > 0.4 ? pal.primary : "#ffffff" });
+  }
+
+  function spawnTouchFeedback(x, y, isDrag) {
+    const pal = getPalette();
+    const mult = getVfxMultiplier();
+    if (!isDrag) {
+      shockwaves.push({
+        x, y, r: 4, maxR: 78 * mult, alpha: 0.9, color: pal.primary, lineWidth: 2.8
+      });
+      shockwaves.push({
+        x, y, r: 2, maxR: 46 * mult, alpha: 0.75, color: "#ffffff", lineWidth: 1.5
+      });
+      const sparkCount = Math.min(28, Math.floor(14 * mult));
+      for (let i = 0; i < sparkCount; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = Math.random() * 5.5 + 1.5;
+        burstParticles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 0.9,
+          decay: 0.032 + Math.random() * 0.02,
+          size: Math.random() * 2.8 + 1.1,
+          color: i % 3 === 0 ? "#ffffff" : (i % 2 === 0 ? pal.primary : pal.secondary)
+        });
+      }
+      const ang = Math.random() * Math.PI * 2;
+      spawnLightning(x, y, x + Math.cos(ang) * 75, y + Math.sin(ang) * 75);
+    } else {
+      for (let i = 0; i < 3; i++) {
+        trailParticles.push({
+          x: x + (Math.random() - 0.5) * 8,
+          y: y + (Math.random() - 0.5) * 8,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: (Math.random() - 0.5) * 2.4,
+          life: 1,
+          size: Math.random() * 3.4 + 1.4,
+          color: i === 0 ? "#ffffff" : (i === 1 ? pal.primary : pal.secondary)
+        });
+      }
+      if (Math.random() < 0.16 * mult) {
+        const ang = Math.random() * Math.PI * 2;
+        spawnLightning(x, y, x + Math.cos(ang) * 48, y + Math.sin(ang) * 48);
+      }
+    }
+  }
+
+  function drawMagicRings(cx, cy, pal) {
+    const baseR = Math.min(W, H) * 0.36;
+    ctx2d.save();
+    ctx2d.translate(cx, cy);
+
+    // Outer rotating segmented ring
+    ctx2d.save();
+    ctx2d.rotate(animTime * 0.22);
+    ctx2d.strokeStyle = pal.primary;
+    ctx2d.globalAlpha = 0.24;
+    ctx2d.lineWidth = 2;
+    ctx2d.setLineDash([28, 16, 8, 16]);
+    ctx2d.beginPath();
+    ctx2d.arc(0, 0, baseR, 0, Math.PI * 2);
+    ctx2d.stroke();
+
+    // Ticks around outer ring
+    ctx2d.setLineDash([]);
+    for (let i = 0; i < 36; i++) {
+      const a = (i / 36) * Math.PI * 2;
+      const inner = baseR - (i % 3 === 0 ? 14 : 7);
+      ctx2d.beginPath();
+      ctx2d.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
+      ctx2d.lineTo(Math.cos(a) * baseR, Math.sin(a) * baseR);
+      ctx2d.stroke();
+    }
+    ctx2d.restore();
+
+    // Counter-rotating 3D-tilted energy ring
+    ctx2d.save();
+    ctx2d.scale(1, 0.42);
+    ctx2d.rotate(-animTime * 0.55);
+    ctx2d.strokeStyle = pal.secondary;
+    ctx2d.globalAlpha = 0.32;
+    ctx2d.lineWidth = 3;
+    ctx2d.beginPath();
+    ctx2d.arc(0, 0, baseR * 1.18, 0, Math.PI * 2);
+    ctx2d.stroke();
+    ctx2d.restore();
+
+    // Inner polygon / rune array
+    ctx2d.save();
+    ctx2d.rotate(-animTime * 0.32);
+    ctx2d.strokeStyle = pal.accent;
+    ctx2d.globalAlpha = 0.18;
+    ctx2d.lineWidth = 1.5;
+    const sides = config.theme === "xianxia" ? 8 : 6;
+    ctx2d.beginPath();
+    for (let i = 0; i <= sides; i++) {
+      const a = (i / sides) * Math.PI * 2;
+      const r = baseR * 0.72;
+      if (i === 0) ctx2d.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+      else ctx2d.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    ctx2d.stroke();
+
+    if (config.theme === "xianxia") {
+      ctx2d.fillStyle = pal.primary;
+      ctx2d.globalAlpha = 0.34;
+      ctx2d.font = "700 16px serif";
+      ctx2d.textAlign = "center";
+      ctx2d.textBaseline = "middle";
+      DAO_GLYPHS.forEach((g, idx) => {
+        const a = (idx / DAO_GLYPHS.length) * Math.PI * 2;
+        const r = baseR * 0.86;
+        ctx2d.fillText(g, Math.cos(a) * r, Math.sin(a) * r);
+      });
+    }
+    ctx2d.restore();
+    ctx2d.restore();
+  }
+
+  function renderVfx() {
+    animTime += 0.016 * (warpSpeed > 2 ? 2.4 : 1);
+    const pal = getPalette();
+
+    // Motion blur trail clear
+    ctx2d.fillStyle = warpSpeed > 3 ? "rgba(4, 3, 10, 0.22)" : "rgba(5, 4, 10, 0.34)";
+    ctx2d.fillRect(0, 0, W, H);
+
+    const cx = W * 0.5;
+    const cy = H * 0.48;
+
+    // 1. Hyperspace Starfield
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      const prevZ = s.z;
+      s.z -= 2.4 * warpSpeed;
+      if (s.z <= 12) {
+        s.x = (Math.random() - 0.5) * W * 1.6;
+        s.y = (Math.random() - 0.5) * H * 1.6;
+        s.z = 920;
+        continue;
+      }
+      const k = 420 / s.z;
+      const px = cx + s.x * k;
+      const py = cy + s.y * k;
+      const pk = 420 / prevZ;
+      const ox = cx + s.x * pk;
+      const oy = cy + s.y * pk;
+
+      const alpha = Math.min(1, (1 - s.z / 950) * 1.15);
+      ctx2d.strokeStyle = i % 5 === 0 ? pal.primary : (i % 7 === 0 ? pal.secondary : "#ffffff");
+      ctx2d.globalAlpha = alpha * 0.82;
+      ctx2d.lineWidth = Math.max(0.8, s.size * (1 - s.z / 950) * 2.2);
+      ctx2d.beginPath();
+      ctx2d.moveTo(ox, oy);
+      ctx2d.lineTo(px, py);
+      ctx2d.stroke();
+    }
+    ctx2d.globalAlpha = 1;
+
+    // 2. Holographic Magic / Sci-Fi Rings
+    drawMagicRings(cx, cy, pal);
+
+    // 3. Ambient Lightning
+    const boltChance = 0.018 * getVfxMultiplier() * (warpSpeed > 2 ? 4 : 1);
+    if (Math.random() < boltChance) {
+      const r = Math.min(W, H) * 0.36;
+      const a1 = Math.random() * Math.PI * 2;
+      const a2 = a1 + (Math.random() - 0.5) * 1.6;
+      spawnLightning(cx + Math.cos(a1) * r, cy + Math.sin(a1) * r, cx + Math.cos(a2) * r, cy + Math.sin(a2) * r);
+    }
+
+    for (let i = lightnings.length - 1; i >= 0; i--) {
+      const l = lightnings[i];
+      l.life -= 0.075;
+      if (l.life <= 0) {
+        lightnings.splice(i, 1);
+        continue;
+      }
+      ctx2d.save();
+      ctx2d.strokeStyle = l.color;
+      ctx2d.shadowColor = pal.primary;
+      ctx2d.shadowBlur = 16;
+      ctx2d.globalAlpha = l.life;
+      ctx2d.lineWidth = 2.2;
+      ctx2d.beginPath();
+      l.pts.forEach((p, idx) => {
+        if (idx === 0) ctx2d.moveTo(p.x, p.y);
+        else ctx2d.lineTo(p.x, p.y);
+      });
+      ctx2d.stroke();
+      ctx2d.restore();
+    }
+
+    // 4. Shockwaves
+    for (let i = shockwaves.length - 1; i >= 0; i--) {
+      const sw = shockwaves[i];
+      sw.r += (sw.maxR - sw.r) * 0.14 + 4;
+      sw.alpha -= 0.032;
+      if (sw.alpha <= 0) {
+        shockwaves.splice(i, 1);
+        continue;
+      }
+      ctx2d.save();
+      ctx2d.strokeStyle = sw.color;
+      ctx2d.shadowColor = sw.color;
+      ctx2d.shadowBlur = 22;
+      ctx2d.globalAlpha = sw.alpha;
+      ctx2d.lineWidth = sw.lineWidth;
+      ctx2d.beginPath();
+      ctx2d.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+      ctx2d.stroke();
+      ctx2d.restore();
+    }
+
+    // 5. Burst & Cursor Trail Particles
+    for (let i = burstParticles.length - 1; i >= 0; i--) {
+      const p = burstParticles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.965;
+      p.vy *= 0.965;
+      p.life -= p.decay;
+      if (p.life <= 0) {
+        burstParticles.splice(i, 1);
+        continue;
+      }
+      ctx2d.save();
+      ctx2d.fillStyle = p.color;
+      ctx2d.shadowColor = p.color;
+      ctx2d.shadowBlur = 10;
+      ctx2d.globalAlpha = p.life;
+      ctx2d.beginPath();
+      ctx2d.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+      ctx2d.fill();
+      ctx2d.restore();
+    }
+
+    for (let i = trailParticles.length - 1; i >= 0; i--) {
+      const p = trailParticles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= 0.04;
+      if (p.life <= 0) {
+        trailParticles.splice(i, 1);
+        continue;
+      }
+      ctx2d.save();
+      ctx2d.fillStyle = p.color;
+      ctx2d.globalAlpha = p.life * 0.7;
+      ctx2d.beginPath();
+      ctx2d.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+      ctx2d.fill();
+      ctx2d.restore();
+    }
+
+    requestAnimationFrame(renderVfx);
+  }
+
+  /* ==================== UI RENDERING & BROADCAST ==================== */
+  let bannerTimer = null;
+  function showSkyBanner(msg) {
+    const el = document.getElementById("sky-banner");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  function triggerScreenFlash() {
+    const fl = document.getElementById("screen-flash");
+    fl.classList.add("active");
+    setTimeout(() => fl.classList.remove("active"), 180);
+  }
+
+  function formatSystemTitle(name) {
+    const clean = (name || "神级百亿返利系统").trim();
+    return clean.startsWith("【") ? clean : `【${clean}】`;
+  }
+
+  function applyConfigToUI() {
+    document.body.setAttribute("data-theme", config.theme || "gold");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute("content", getPalette().bg);
+    const sysTitle = formatSystemTitle(config.systemName);
+    document.title = `${config.systemName} // 系统降临终端`;
+
+    document.getElementById("ui-ding-line").textContent = config.dingText;
+    document.getElementById("ui-system-title").textContent = sysTitle;
+    document.getElementById("ui-hook-desc").textContent = (config.hookDesc || "").replace(/\{host\}/g, config.hostName || "宿主");
+
+    document.getElementById("dash-system-name").textContent = sysTitle;
+    document.getElementById("dash-host-name").textContent = config.hostName || "天命主角";
+    document.getElementById("dash-level").textContent = `LV.${state.level} 破界至尊`;
+    document.getElementById("dash-power").textContent = state.power.toLocaleString("en-US");
+
+    // HUD labels
+    const vibeTextMap = { off: "震动:关", standard: "震动:标准", "狂暴": "震动:狂暴", nuclear: "震动:核爆" };
+    document.getElementById("vibe-label").textContent = vibeTextMap[config.vibeLevel] || "震动:狂暴";
+    document.getElementById("sound-label").textContent = config.soundOn ? "音效:开" : "音效:关";
+
+    renderAttributes();
+    renderGiftRewards();
+    renderQuests();
+    syncConsoleInputs();
+  }
+
+  function renderAttributes() {
+    const container = document.getElementById("dash-attr-list");
+    container.innerHTML = "";
+    config.attrs.forEach(attr => {
+      const val = Math.min(100, Math.max(1, Number(attr.val) || 90));
+      const rank = val >= 98 ? "SSS+" : (val >= 90 ? "SSS" : (val >= 80 ? "SS" : "S"));
+      const row = document.createElement("div");
+      row.className = "attr-item";
+      row.innerHTML = `
+        <div class="attr-top">
+          <span class="attr-name">${escapeHtml(attr.name)}</span>
+          <div class="attr-val-wrap">
+            <span style="color:var(--accent);font-weight:800;">${val} / 100</span>
+            <span class="attr-rank">${rank}</span>
+          </div>
+        </div>
+        <div class="attr-bar-bg">
+          <div class="attr-bar-fg" style="width:${val}%"></div>
+        </div>
+      `;
+      container.appendChild(row);
+    });
+  }
+
+  function renderGiftRewards() {
+    const orb = document.getElementById("gift-orb");
+    const hint = document.getElementById("gift-hint");
+    const list = document.getElementById("gift-rewards");
+    list.innerHTML = "";
+    if (!state.giftOpened) {
+      orb.classList.remove("opened");
+      orb.textContent = "🎁";
+      hint.textContent = "点击高能宝箱，引爆新手逆天奖励！";
+      return;
+    }
+    orb.classList.add("opened");
+    orb.textContent = "✨";
+    hint.textContent = "新手至尊大礼包已全部存入宿主空间！";
+    config.gifts.forEach((g, idx) => {
+      const div = document.createElement("div");
+      div.className = "reward-pill";
+      div.style.animationDelay = `${idx * 0.08}s`;
+      div.innerHTML = `<span>✦</span><span>${escapeHtml(g)}</span>`;
+      list.appendChild(div);
+    });
+  }
+
+  function renderQuests() {
+    const list = document.getElementById("dash-quest-list");
+    list.innerHTML = "";
+    state.quests.forEach(q => {
+      const item = document.createElement("div");
+      item.className = "quest-item" + (q.done ? " done" : "");
+      item.innerHTML = `
+        <div class="quest-info">
+          <div class="quest-name">${escapeHtml(q.title)}</div>
+          <div class="quest-reward">奖励：${escapeHtml(q.reward)}</div>
+        </div>
+        <button class="btn-mini ${q.done ? "" : "primary"}" data-quest-id="${q.id}" type="button" ${q.done ? "disabled" : ""}>
+          ${q.done ? "已完成" : "立即完成"}
+        </button>
+      `;
+      list.appendChild(item);
+    });
+    list.querySelectorAll("button[data-quest-id]").forEach(btn => {
+      btn.addEventListener("click", () => completeQuest(btn.getAttribute("data-quest-id")));
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* ==================== ACT 1 -> ACT 2 -> ACT 3 FLOW ==================== */
+  let isActivating = false;
+
+  function startActivationSequence() {
+    if (isActivating) return;
+    isActivating = true;
+
+    const overlay = document.getElementById("activation-overlay");
+    const pctEl = document.getElementById("act-percent");
+    const barEl = document.getElementById("act-bar-fill");
+    const statusEl = document.getElementById("act-status");
+    const logEl = document.getElementById("act-log");
+
+    overlay.classList.add("show");
+    warpSpeed = 9.5;
+    SoundEngine.chargeUp(2.25);
+    HapticEngine.trigger("charge");
+    spawnExplosion(W * 0.5, H * 0.5, 0.9);
+
+    let pct = 0;
+    const steps = [
+      { target: 36, status: "正在剥离凡尘枷锁，注入系统本源……", log: "BINDING_SOUL_MATRIX // 0x99FF" },
+      { target: 74, status: "正在重写天命因果，载入无敌底牌……", log: "OVERWRITING_DESTINY_CORE // OK" },
+      { target: 99, status: "同步率 99%……警告！检测到宿主潜力溢出！", log: "WARNING: POWER_OVERFLOW_DETECTED!" }
+    ];
+
+    const interval = setInterval(() => {
+      if (pct < 99) {
+        pct += Math.ceil(Math.random() * 5 + 3);
+        if (pct > 99) pct = 99;
+        pctEl.textContent = `${pct}%`;
+        barEl.style.width = `${pct}%`;
+
+        if (pct < 36) {
+          statusEl.textContent = steps[0].status;
+          logEl.textContent = steps[0].log;
+        } else if (pct < 74) {
+          statusEl.textContent = steps[1].status;
+          logEl.textContent = steps[1].log;
+        } else {
+          statusEl.textContent = steps[2].status;
+          logEl.textContent = steps[2].log;
+        }
+      } else {
+        clearInterval(interval);
+        // Dramatic 99% freeze & glitch before 1000% nuclear breakthrough!
+        pctEl.classList.add("glitch-active");
+        triggerScreenShake("medium");
+        HapticEngine.trigger("refuse");
+
+        setTimeout(() => {
+          pctEl.textContent = "1000%";
+          barEl.style.width = "100%";
+          statusEl.textContent = `⚡ ${formatSystemTitle(config.systemName)} 破限激活成功！ ⚡`;
+          logEl.textContent = "MAX_OVERDRIVE // WELCOME, SUPREME HOST";
+
+          triggerScreenFlash();
+          SoundEngine.explode();
+          HapticEngine.trigger("explode");
+          spawnExplosion(W * 0.5, H * 0.48, 2.0);
+
+          setTimeout(() => {
+            overlay.classList.remove("show");
+            pctEl.classList.remove("glitch-active");
+            warpSpeed = 1.35;
+            isActivating = false;
+            enterDashboard();
+          }, 900);
+        }, 520);
+      }
+    }, 52);
+  }
+
+  function enterDashboard() {
+    state.activated = true;
+    document.getElementById("act1-panel").style.display = "none";
+    document.getElementById("dashboard-view").classList.add("show");
+    document.getElementById("hud-mode-text").textContent = "SYSTEM // ACTIVE";
+    applyConfigToUI();
+    showSkyBanner(`叮！${formatSystemTitle(config.systemName)} 绑定成功，欢迎宿主【${config.hostName}】！`);
+  }
+
+  function replayIntro() {
+    state.activated = false;
+    state.refuseCount = 0;
+    const btnRefuse = document.getElementById("btn-refuse");
+    btnRefuse.textContent = "拒绝绑定";
+    btnRefuse.classList.remove("danger-mode");
+    btnRefuse.style.transform = "translate(0, 0)";
+    document.getElementById("ui-refuse-warning").textContent = "";
+    document.getElementById("dashboard-view").classList.remove("show");
+    document.getElementById("act1-panel").style.display = "block";
+    document.getElementById("hud-mode-text").textContent = "SOUL_LINK // READY";
+    warpSpeed = 1;
+    SoundEngine.ding();
+    HapticEngine.trigger("scan");
+    spawnExplosion(W * 0.5, H * 0.48, 0.7);
+  }
+
+  /* ==================== REFUSE PRANK HANDLER ==================== */
+  function handleRefuse() {
+    state.refuseCount += 1;
+    SoundEngine.glitch();
+    HapticEngine.trigger("refuse");
+
+    const btn = document.getElementById("btn-refuse");
+    const warn = document.getElementById("ui-refuse-warning");
+    const title = document.getElementById("ui-system-title");
+
+    title.classList.add("glitch-active");
+    setTimeout(() => title.classList.remove("glitch-active"), 500);
+
+    if (state.refuseCount === 1) {
+      btn.classList.add("danger-mode");
+      btn.textContent = "警告：拒绝无效！（再点试试）";
+      btn.style.transform = `translate(${(Math.random() > 0.5 ? 1 : -1) * 18}px, -4px)`;
+      warn.textContent = config.refuseText;
+    } else if (state.refuseCount === 2) {
+      btn.textContent = "系统已强制接管神经，别挣扎了！";
+      btn.style.transform = `translate(${(Math.random() > 0.5 ? 1 : -1) * 24}px, 4px)`;
+      warn.textContent = "叮！检测到宿主试图反抗天命，已自动开启【强制激活】倒计时……";
+    } else {
+      btn.textContent = "⚡ 强制绑定启动！ ⚡";
+      btn.style.transform = "translate(0, 0)";
+      warn.textContent = "叮！强制激活已触发，祝宿主一路横推！";
+      setTimeout(startActivationSequence, 320);
+    }
+  }
+
+  /* ==================== DASHBOARD INTERACTIONS ==================== */
+  function handleBreakthrough() {
+    state.level += 10;
+    state.power += Math.floor(Math.random() * 400000 + 288888);
+    config.attrs.forEach(a => { a.val = Math.min(100, Number(a.val) + 2); });
+    SoundEngine.explode();
+    HapticEngine.trigger("explode");
+    triggerScreenFlash();
+    spawnExplosion(W * 0.5, H * 0.42, 1.5);
+    applyConfigToUI();
+    showSkyBanner(`⚡ 叮！宿主【${config.hostName}】强行破境至 LV.${state.level}，战力飙升至 ${state.power.toLocaleString("en-US")}！`);
+  }
+
+  function handleOpenGift() {
+    if (state.giftOpened) {
+      SoundEngine.ding();
+      HapticEngine.trigger("tap");
+      showSkyBanner("叮！新手大礼包已领取，点击右上角「重置宝箱」可再次演示！");
+      return;
+    }
+    state.giftOpened = true;
+    state.power += 520000;
+    triggerScreenFlash();
+    SoundEngine.fanfare();
+    HapticEngine.trigger("gift");
+    const rect = document.getElementById("gift-orb").getBoundingClientRect();
+    spawnExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2, 1.45);
+    applyConfigToUI();
+    showSkyBanner(`🎁 叮！恭喜宿主开启【新手至尊大礼包】，获得 ${config.gifts.length} 项逆天底牌！`);
+  }
+
+  function completeQuest(id) {
+    const q = state.quests.find(item => item.id === id);
+    if (!q || q.done) return;
+    q.done = true;
+    state.power += 188888;
+    SoundEngine.ding();
+    HapticEngine.trigger("task");
+    spawnExplosion(W * 0.5, H * 0.55, 0.85);
+    applyConfigToUI();
+    showSkyBanner(`叮！恭喜宿主完成爽剧任务「${q.title}」，${q.reward}！`);
+  }
+
+  function handleCheckIn() {
+    if (state.checkedIn) {
+      SoundEngine.ding();
+      HapticEngine.trigger("tap");
+      showSkyBanner("叮！今日已完成神级签到，明天再来领万倍暴击奖励！");
+      return;
+    }
+    state.checkedIn = true;
+    state.power += 366666;
+    const btn = document.getElementById("btn-checkin");
+    btn.textContent = "✓ 今日已神级签到";
+    SoundEngine.fanfare();
+    HapticEngine.trigger("gift");
+    spawnExplosion(W * 0.5, H * 0.45, 1.1);
+    applyConfigToUI();
+    showSkyBanner("✨ 叮！每日神级签到成功！触发百倍暴击，战力 +366,666！");
+  }
+
+  function handleGacha() {
+    const picks = [];
+    for (let i = 0; i < 3; i++) {
+      picks.push(GACHA_POOL[Math.floor(Math.random() * GACHA_POOL.length)]);
+    }
+    state.power += 250000;
+    const wrap = document.getElementById("gacha-results");
+    wrap.innerHTML = "";
+    picks.forEach((p, idx) => {
+      const card = document.createElement("div");
+      card.className = "gacha-card" + (p.mythic ? " mythic" : "");
+      card.style.animationDelay = `${idx * 0.1}s`;
+      card.innerHTML = `
+        <div class="gacha-rarity">${escapeHtml(p.rarity)}</div>
+        <div class="gacha-item-name">${escapeHtml(p.name)}</div>
+      `;
+      wrap.appendChild(card);
+    });
+    const hasMythic = picks.some(p => p.mythic);
+    if (hasMythic) triggerScreenFlash();
+    SoundEngine.fanfare();
+    HapticEngine.trigger("gacha");
+    spawnExplosion(W * 0.5, H * 0.62, hasMythic ? 1.4 : 0.9);
+    applyConfigToUI();
+    showSkyBanner(`🌌 叮！三连抽金光爆发！抽中【${picks[0].name}】等逆天秘宝！`);
+  }
+
+  /* ==================== GOD CONSOLE (CUSTOMIZATION) ==================== */
+  function openConsole() {
+    syncConsoleInputs();
+    document.getElementById("console-backdrop").classList.add("open");
+    document.getElementById("god-console").classList.add("open");
+    HapticEngine.trigger("tap");
+  }
+
+  function closeConsole() {
+    document.getElementById("console-backdrop").classList.remove("open");
+    document.getElementById("god-console").classList.remove("open");
+  }
+
+  function syncConsoleInputs() {
+    document.getElementById("inp-sys-name").value = config.systemName || "";
+    document.getElementById("inp-host-name").value = config.hostName || "";
+    document.getElementById("inp-ding").value = config.dingText || "";
+    document.getElementById("inp-hook").value = config.hookDesc || "";
+    document.getElementById("inp-refuse").value = config.refuseText || "";
+    document.getElementById("sel-vfx").value = config.vfxLevel || "overdrive";
+    document.getElementById("sel-vibe").value = config.vibeLevel || "狂暴";
+    document.getElementById("inp-gifts").value = (config.gifts || []).join("\n");
+
+    document.querySelectorAll(".theme-chip").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-theme-pick") === config.theme);
+    });
+
+    const attrBox = document.getElementById("attr-editor-list");
+    attrBox.innerHTML = "";
+    config.attrs.forEach((attr, idx) => {
+      const row = document.createElement("div");
+      row.className = "attr-editor-row";
+      row.innerHTML = `
+        <input class="field-input attr-name-inp" data-idx="${idx}" type="text" value="${escapeHtml(attr.name)}" placeholder="属性名" />
+        <input class="field-input attr-val-inp" data-idx="${idx}" type="number" min="1" max="100" value="${Number(attr.val) || 90}" />
+      `;
+      attrBox.appendChild(row);
+    });
+
+    attrBox.querySelectorAll(".attr-name-inp").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const i = Number(inp.getAttribute("data-idx"));
+        config.attrs[i].name = inp.value;
+        saveConfig();
+        renderAttributes();
+      });
+    });
+    attrBox.querySelectorAll(".attr-val-inp").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const i = Number(inp.getAttribute("data-idx"));
+        config.attrs[i].val = Math.min(100, Math.max(1, Number(inp.value) || 1));
+        saveConfig();
+        renderAttributes();
+      });
+    });
+  }
+
+  function generateAndCopyShareUrl() {
+    const encoded = encodeConfig(config);
+    const baseUrl = window.location.href.split("#")[0].split("?")[0];
+    const shareUrl = `${baseUrl}#sys=${encoded}`;
+    const box = document.getElementById("share-url-box");
+    box.textContent = shareUrl;
+    box.classList.add("show");
+
+    let copied = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        showSkyBanner("🔗 专属分享链接已复制！部署到 GitHub Pages 发给朋友即可体验！");
+      }).catch(() => {
+        fallbackCopy(shareUrl);
+      });
+      copied = true;
+    }
+    if (!copied) fallbackCopy(shareUrl);
+
+    SoundEngine.ding();
+    HapticEngine.trigger("task");
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showSkyBanner("🔗 专属分享链接已复制！发给朋友点开就是你的定制系统！");
+    } catch (e) {
+      showSkyBanner("🔗 链接已生成在下方框内，长按或全选即可复制分享！");
+    }
+  }
+
+  /* ==================== EVENT BINDINGS ==================== */
+  function bindEvents() {
+    window.addEventListener("resize", resizeCanvas);
+
+    // Full-screen Finger Touch & Drag Energy Feedback
+    let isPointerDown = false;
+    let lastDragVibeAt = 0;
+
+    window.addEventListener("pointerdown", (e) => {
+      isPointerDown = true;
+      spawnTouchFeedback(e.clientX, e.clientY, false);
+      HapticEngine.trigger("touch");
+      SoundEngine.touchTick(1 - (e.clientY / Math.max(1, H)));
+    });
+
+    window.addEventListener("pointerup", () => { isPointerDown = false; });
+    window.addEventListener("pointercancel", () => { isPointerDown = false; });
+
+    window.addEventListener("pointermove", (e) => {
+      if (isPointerDown) {
+        spawnTouchFeedback(e.clientX, e.clientY, true);
+        const now = Date.now();
+        if (now - lastDragVibeAt > 115) {
+          lastDragVibeAt = now;
+          HapticEngine.trigger("drag");
+        }
+        return;
+      }
+      if (Math.random() > 0.45) return;
+      const pal = getPalette();
+      trailParticles.push({
+        x: e.clientX,
+        y: e.clientY,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: (Math.random() - 0.5) * 1.4,
+        life: 1,
+        size: Math.random() * 2.6 + 1.1,
+        color: Math.random() > 0.5 ? pal.primary : pal.secondary
+      });
+    });
+
+    // Multi-touch support for mobile screens
+    window.addEventListener("touchmove", (e) => {
+      if (!e.touches || e.touches.length < 2) return;
+      for (let i = 0; i < e.touches.length; i++) {
+        spawnTouchFeedback(e.touches[i].clientX, e.touches[i].clientY, true);
+      }
+    }, { passive: true });
+
+    // ==================== SHAKE-TO-TRIGGER (摇一摇) ENGINE ====================
+    let shakeCountPreActivate = 0;
+    let lastShakeAt = 0;
+    let lastAcc = { x: null, y: null, z: null };
+    let motionBound = false;
+
+    function triggerShakeSurge() {
+      const now = Date.now();
+      if (now - lastShakeAt < 1050) return;
+      lastShakeAt = now;
+
+      triggerScreenFlash();
+      SoundEngine.explode();
+      HapticEngine.trigger("shake");
+      spawnExplosion(W * 0.5, H * 0.48, 1.55);
+
+      if (!state.activated) {
+        shakeCountPreActivate += 1;
+        const title = document.getElementById("ui-system-title");
+        if (title) {
+          title.classList.add("glitch-active");
+          setTimeout(() => title.classList.remove("glitch-active"), 550);
+        }
+        if (shakeCountPreActivate >= 2) {
+          shakeCountPreActivate = 0;
+          showSkyBanner("⚡ 摇一摇灵魂共鸣突破临界点！强制激活系统！");
+          setTimeout(startActivationSequence, 260);
+        } else {
+          showSkyBanner("📱 检测到剧烈摇晃！灵魂共鸣暴走 +500%，再摇一次直接强行激活！");
+        }
+      } else {
+        const gain = Math.floor(Math.random() * 220000 + 88888);
+        state.power += gain;
+        applyConfigToUI();
+        showSkyBanner(`📱 叮！摇一摇触发【天道震荡暴击】，宿主战力瞬间暴涨 +${gain.toLocaleString("en-US")}！`);
+      }
+    }
+
+    function bindDeviceMotion() {
+      if (motionBound || !window.DeviceMotionEvent) return;
+      motionBound = true;
+      window.addEventListener("devicemotion", (e) => {
+        const acc = e.accelerationIncludingGravity || e.acceleration;
+        if (!acc || acc.x === null) return;
+        if (lastAcc.x !== null) {
+          const delta = Math.abs(acc.x - lastAcc.x) + Math.abs(acc.y - lastAcc.y) + Math.abs(acc.z - lastAcc.z);
+          if (delta > 26) {
+            triggerShakeSurge();
+          }
+        }
+        lastAcc.x = acc.x;
+        lastAcc.y = acc.y;
+        lastAcc.z = acc.z;
+      });
+      const lbl = document.getElementById("shake-label");
+      if (lbl) lbl.textContent = "摇一摇:已开启";
+    }
+
+    // Auto-bind on Android/non-iOS browsers immediately
+    if (window.DeviceMotionEvent && typeof window.DeviceMotionEvent.requestPermission !== "function") {
+      bindDeviceMotion();
+    }
+
+    document.getElementById("btn-shake-sensor").addEventListener("click", () => {
+      if (window.DeviceMotionEvent && typeof window.DeviceMotionEvent.requestPermission === "function" && !motionBound) {
+        window.DeviceMotionEvent.requestPermission().then((res) => {
+          if (res === "granted") {
+            bindDeviceMotion();
+            showSkyBanner("📱 摇一摇传感器已授权！现在晃动手机即可触发天道暴击！");
+            HapticEngine.trigger("task");
+          } else {
+            triggerShakeSurge();
+          }
+        }).catch(() => {
+          triggerShakeSurge();
+        });
+      } else {
+        triggerShakeSurge();
+      }
+    });
+
+    document.getElementById("btn-sim-shake").addEventListener("click", () => {
+      closeConsole();
+      triggerShakeSurge();
+    });
+
+    document.getElementById("btn-activate").addEventListener("click", startActivationSequence);
+    document.getElementById("btn-refuse").addEventListener("click", handleRefuse);
+    document.getElementById("btn-breakthrough").addEventListener("click", handleBreakthrough);
+    document.getElementById("btn-replay").addEventListener("click", replayIntro);
+    document.getElementById("btn-dash-share").addEventListener("click", () => {
+      openConsole();
+      generateAndCopyShareUrl();
+    });
+
+    const giftOrb = document.getElementById("gift-orb");
+    giftOrb.addEventListener("click", handleOpenGift);
+    giftOrb.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handleOpenGift();
+      }
+    });
+    document.getElementById("btn-reset-gift").addEventListener("click", () => {
+      state.giftOpened = false;
+      renderGiftRewards();
+      HapticEngine.trigger("tap");
+    });
+
+    document.getElementById("btn-checkin").addEventListener("click", handleCheckIn);
+    document.getElementById("btn-gacha").addEventListener("click", handleGacha);
+
+    // Top HUD toggles
+    document.getElementById("btn-toggle-vibe").addEventListener("click", () => {
+      const order = ["狂暴", "nuclear", "standard", "off"];
+      const next = order[(order.indexOf(config.vibeLevel) + 1) % order.length];
+      config.vibeLevel = next;
+      saveConfig();
+      applyConfigToUI();
+      if (next !== "off") HapticEngine.trigger("task");
+      showSkyBanner(`📳 超级震动模式已切换为：${next === "off" ? "关闭" : (next === "nuclear" ? "震碎屏幕模式" : next)}`);
+    });
+
+    document.getElementById("btn-toggle-sound").addEventListener("click", () => {
+      config.soundOn = !config.soundOn;
+      saveConfig();
+      applyConfigToUI();
+      if (config.soundOn) SoundEngine.ding();
+    });
+
+    document.getElementById("btn-open-console").addEventListener("click", openConsole);
+    document.getElementById("btn-close-console").addEventListener("click", closeConsole);
+    document.getElementById("console-backdrop").addEventListener("click", closeConsole);
+
+    // Console Live Inputs
+    document.getElementById("inp-sys-name").addEventListener("input", (e) => {
+      config.systemName = e.target.value;
+      saveConfig();
+      applyConfigToUI();
+    });
+    document.getElementById("inp-host-name").addEventListener("input", (e) => {
+      config.hostName = e.target.value;
+      saveConfig();
+      applyConfigToUI();
+    });
+    document.getElementById("inp-ding").addEventListener("input", (e) => {
+      config.dingText = e.target.value;
+      saveConfig();
+      applyConfigToUI();
+    });
+    document.getElementById("inp-hook").addEventListener("input", (e) => {
+      config.hookDesc = e.target.value;
+      saveConfig();
+      applyConfigToUI();
+    });
+    document.getElementById("inp-refuse").addEventListener("input", (e) => {
+      config.refuseText = e.target.value;
+      saveConfig();
+    });
+    document.getElementById("inp-gifts").addEventListener("input", (e) => {
+      const lines = e.target.value.split("\n").map(s => s.trim()).filter(Boolean);
+      config.gifts = lines.length ? lines : ["神秘隐藏大奖"];
+      saveConfig();
+      renderGiftRewards();
+    });
+
+    document.getElementById("sel-vfx").addEventListener("change", (e) => {
+      config.vfxLevel = e.target.value;
+      saveConfig();
+      initStars();
+      spawnExplosion(W * 0.5, H * 0.5, 1.0);
+    });
+
+    document.getElementById("sel-vibe").addEventListener("change", (e) => {
+      config.vibeLevel = e.target.value;
+      saveConfig();
+      applyConfigToUI();
+      if (config.vibeLevel !== "off") HapticEngine.trigger("task");
+    });
+
+    document.getElementById("btn-test-vibe").addEventListener("click", () => {
+      if (config.vibeLevel === "off") {
+        config.vibeLevel = "nuclear";
+        saveConfig();
+        applyConfigToUI();
+      }
+      SoundEngine.explode();
+      HapticEngine.trigger("explode");
+      spawnExplosion(W * 0.5, H * 0.5, 1.2);
+      showSkyBanner("📳 超级核爆震感已触发！（安卓手机可感受到多段强震）");
+    });
+
+    // Preset Category Filter Tabs
+    document.querySelectorAll("#preset-cat-tabs .cat-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        const cat = tab.getAttribute("data-cat");
+        document.querySelectorAll("#preset-cat-tabs .cat-tab").forEach(t => t.classList.toggle("active", t === tab));
+        document.querySelectorAll("#preset-grid-box .preset-btn").forEach(btn => {
+          btn.style.display = (cat === "all" || btn.getAttribute("data-cat") === cat) ? "" : "none";
+        });
+        HapticEngine.trigger("tap");
+      });
+    });
+
+    // Random System Roulette
+    document.getElementById("btn-random-preset").addEventListener("click", () => {
+      const keys = Object.keys(PRESETS);
+      const otherKeys = keys.filter(k => PRESETS[k].systemName !== config.systemName);
+      const pickKey = otherKeys[Math.floor(Math.random() * otherKeys.length)] || keys[0];
+      config = deepClone(PRESETS[pickKey]);
+      saveConfig();
+      initStars();
+      applyConfigToUI();
+      triggerScreenFlash();
+      SoundEngine.fanfare();
+      HapticEngine.trigger("gift");
+      spawnExplosion(W * 0.5, H * 0.5, 1.35);
+      showSkyBanner(`🎲 命运轮盘锁定：${formatSystemTitle(config.systemName)}！`);
+    });
+
+    // Presets
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-preset");
+        if (!PRESETS[key]) return;
+        config = deepClone(PRESETS[key]);
+        saveConfig();
+        initStars();
+        applyConfigToUI();
+        SoundEngine.ding();
+        HapticEngine.trigger("gift");
+        spawnExplosion(W * 0.5, H * 0.5, 1.1);
+        showSkyBanner(`✨ 已切换为爽剧预设：${formatSystemTitle(config.systemName)}`);
+      });
+    });
+
+    // Theme Chips
+    document.querySelectorAll(".theme-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        config.theme = btn.getAttribute("data-theme-pick");
+        saveConfig();
+        applyConfigToUI();
+        SoundEngine.ding();
+        HapticEngine.trigger("tap");
+        spawnExplosion(W * 0.5, H * 0.5, 0.85);
+      });
+    });
+
+    document.getElementById("btn-copy-share").addEventListener("click", generateAndCopyShareUrl);
+
+    document.getElementById("btn-reset-default").addEventListener("click", () => {
+      config = deepClone(PRESETS.shenhao);
+      state.quests = deepClone(DEFAULT_QUESTS);
+      state.giftOpened = false;
+      state.checkedIn = false;
+      saveConfig();
+      initStars();
+      applyConfigToUI();
+      SoundEngine.ding();
+      HapticEngine.trigger("tap");
+      showSkyBanner("↺ 已重置为默认【神级百亿返利系统】配置！");
+    });
+  }
+
+  /* ==================== BOOT ==================== */
+  window.addEventListener("load", () => {
+    loadInitialConfig();
+    resizeCanvas();
+    bindEvents();
+    applyConfigToUI();
+    renderVfx();
+    // Initial ambient burst on load
+    setTimeout(() => spawnExplosion(W * 0.5, H * 0.48, 0.9), 260);
+  });
+})();
+</script>
+</body>
+</html>
